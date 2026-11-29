@@ -47,6 +47,13 @@ public:
     // The title bar controls as red, yellow and green dots instead of plates.
     bool coloredWindowControls() const;
     void setColoredWindowControls(bool colored);
+    // Frosted blur in place of the refracting glass.
+    bool disableGlass() const;
+    void setDisableGlass(bool disable);
+    bool forceFocusNewWindow() const;
+    void setForceFocusNewWindow(bool force);
+    bool reduceMotion() const;
+    void setReduceMotion(bool reduce);
     // An index into the accent colours: blue, red, green, purple, pink,
     // orange, grey.
     int accentColor() const;
