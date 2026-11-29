@@ -409,9 +409,7 @@ void NetworkModel::addWireless(const std::string& device, std::vector<NetworkIte
         item.specificPath = network.accessPoint;
         item.securityType = network.security;
         if (!network.accessPoint.empty() && !standards.empty()) {
-            std::string bssid = toString(ap(network.accessPoint, "HwAddress"));
-            std::transform(bssid.begin(), bssid.end(), bssid.begin(),
-                           [](unsigned char c) { return char(std::tolower(c)); });
+            const std::string bssid = text::lower(toString(ap(network.accessPoint, "HwAddress")));
             const auto found = standards.find(bssid);
             if (found != standards.end())
                 item.wifiStandard = found->second;

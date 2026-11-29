@@ -393,6 +393,32 @@ static std::string temporaryName(const char* prefix)
     return std::string(prefix) + id;
 }
 
+// FUSE filesystems such as ntfs-3g reject rename flags with EINVAL.
+static bool renameFlagsUnsupported(int code)
+{
+    return code == EINVAL || code == ENOSYS || code == EOPNOTSUPP;
+}
+
+static int renameNoReplace(int fromFolder, const char* from, int toFolder, const char* to)
+{
+    if (::syscall(SYS_renameat2, fromFolder, from, toFolder, to, RENAME_NOREPLACE) == 0)
+        return 0;
+
+    if (!renameFlagsUnsupported(errno))
+        return -1;
+
+    struct stat st;
+    if (::fstatat(toFolder, to, &st, AT_SYMLINK_NOFOLLOW) == 0) {
+        errno = EEXIST;
+        return -1;
+    }
+
+    if (errno != ENOENT)
+        return -1;
+
+    return ::renameat(fromFolder, from, toFolder, to);
+}
+
 // A folder that is setgid and group-writable is shared with its group, which
 // may then change what arrives in it too.
 static bool isShared(int folder, gid_t* group)
@@ -437,7 +463,7 @@ static std::string publish(int parent, const std::string& temporary, const std::
     int suffix = 1;
 
     for (;;) {
-        if (::syscall(SYS_renameat2, parent, temporary.c_str(), parent, name.c_str(), RENAME_NOREPLACE) == 0)
+        if (renameNoReplace(parent, temporary.c_str(), parent, name.c_str()) == 0)
             return absolutePathOf(destination) + '/' + name;
 
         if (errno != EEXIST)
@@ -469,10 +495,21 @@ static std::string publish(int parent, const std::string& temporary, const std::
                 && !base::bundle::bundlePath(destination).empty()) {
                 // An application bundle is replaced whole: none of the old
                 // one's files belong to the new one.
-                if (::syscall(SYS_renameat2, parent, temporary.c_str(), parent, name.c_str(), RENAME_EXCHANGE) != 0)
-                    throw Failure(errno, destination);
+                std::string old = temporary;
+                if (::syscall(SYS_renameat2, parent, temporary.c_str(), parent, name.c_str(), RENAME_EXCHANGE) != 0) {
+                    if (!renameFlagsUnsupported(errno))
+                        throw Failure(errno, destination);
+
+                    old = temporaryName(".cutefish-replaced-");
+                    check(renameNoReplace(parent, name.c_str(), parent, old.c_str()), destination);
+                    if (::renameat(parent, temporary.c_str(), parent, name.c_str()) != 0) {
+                        const int code = errno;
+                        ::renameat(parent, old.c_str(), parent, name.c_str());
+                        throw Failure(code, destination);
+                    }
+                }
                 OperationContext removal;
-                internal::eraseAt(parent, temporary, destination, removal);
+                internal::eraseAt(parent, old, destination, removal);
             } else if (S_ISDIR(from.st_mode) && S_ISDIR(to.st_mode)) {
                 Fd input(::openat(parent, temporary.c_str(), O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC));
                 Fd output(::openat(parent, name.c_str(), O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC));
@@ -650,14 +687,10 @@ std::string LocalFileSystem::move(const std::string& source, const std::string& 
 
         // Renaming an item to itself does nothing, so it goes by way of another name.
         const std::string temporary = temporaryName(".cutefish-rename-");
-        if (::syscall(SYS_renameat2, input.fd.value, input.name.c_str(), input.fd.value, temporary.c_str(),
-                      RENAME_NOREPLACE)
-            != 0)
+        if (renameNoReplace(input.fd.value, input.name.c_str(), input.fd.value, temporary.c_str()) != 0)
             throw Failure(errno, source);
 
-        if (::syscall(SYS_renameat2, input.fd.value, temporary.c_str(), output.fd.value, output.name.c_str(),
-                      RENAME_NOREPLACE)
-            != 0) {
+        if (renameNoReplace(input.fd.value, temporary.c_str(), output.fd.value, output.name.c_str()) != 0) {
             const int code = errno;
             ::renameat(input.fd.value, temporary.c_str(), input.fd.value, input.name.c_str());
             throw Failure(code, destination);
@@ -670,9 +703,7 @@ std::string LocalFileSystem::move(const std::string& source, const std::string& 
     ctx.checkpoint(source);
     Parent input(source), output(destination);
 
-    if (::syscall(SYS_renameat2, input.fd.value, input.name.c_str(), output.fd.value, output.name.c_str(),
-                  RENAME_NOREPLACE)
-        == 0) {
+    if (renameNoReplace(input.fd.value, input.name.c_str(), output.fd.value, output.name.c_str()) == 0) {
         shareWithFolder(output.fd.value, output.name, destination);
         return destination;
     }
@@ -696,9 +727,7 @@ std::string LocalFileSystem::move(const std::string& source, const std::string& 
     if (code == EEXIST && policy == ConflictPolicy::KeepBoth) {
         for (int suffix = 1;; ++suffix) {
             const std::string name = keptName(destination, suffix);
-            if (::syscall(SYS_renameat2, input.fd.value, input.name.c_str(), output.fd.value, name.c_str(),
-                          RENAME_NOREPLACE)
-                == 0) {
+            if (renameNoReplace(input.fd.value, input.name.c_str(), output.fd.value, name.c_str()) == 0) {
                 shareWithFolder(output.fd.value, name, destination);
                 return absolutePathOf(destination) + '/' + name;
             }
