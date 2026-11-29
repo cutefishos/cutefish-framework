@@ -20,6 +20,7 @@
 #include <vector>
 
 #include "base/locale.h"
+#include "base/strings.h"
 #include "framework_i18n.h"
 
 using cutefish::framework::tr;
@@ -56,7 +57,7 @@ static std::vector<const char*> charsetsFor(const std::string& language)
 {
     std::string name = language.empty() ? base::Locale::system().name() : language;
     name = name.substr(0, name.find_first_of(".@"));
-    std::transform(name.begin(), name.end(), name.begin(), [](unsigned char c) { return std::tolower(c); });
+    name = base::strings::toAsciiLower(name);
 
     for (const std::string& key : {name, name.substr(0, 2)}) {
         for (const LegacyCharsets& entry : legacyCharsets) {

@@ -8,6 +8,8 @@
 #include <cstdio>
 #include <sys/random.h>
 
+#include "base/strings.h"
+
 namespace cutefish::networkmanager::text {
 
 static bool isSpace(char c)
@@ -28,9 +30,7 @@ std::string trimmed(std::string_view text)
 
 std::string lower(std::string_view text)
 {
-    std::string result(text);
-    std::transform(result.begin(), result.end(), result.begin(), [](unsigned char c) { return std::tolower(c); });
-    return result;
+    return base::strings::toAsciiLower(text);
 }
 
 bool equalsIgnoringCase(std::string_view a, std::string_view b)

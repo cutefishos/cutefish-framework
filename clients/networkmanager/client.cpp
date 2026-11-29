@@ -5,13 +5,13 @@
 #include "cutefish/networkmanager/variants.h"
 
 #include <algorithm>
-#include <strings.h>
 
 #include <pwd.h>
 #include <time.h>
 #include <unistd.h>
 
 #include "base/event_loop.h"
+#include "base/strings.h"
 
 namespace cutefish::networkmanager {
 
@@ -35,11 +35,6 @@ static int64_t bootTimeMs()
     timespec now;
     clock_gettime(CLOCK_BOOTTIME, &now);
     return int64_t(now.tv_sec) * 1000 + now.tv_nsec / 1000000;
-}
-
-static bool equalsIgnoringCase(const std::string& a, const std::string& b)
-{
-    return a.size() == b.size() && strcasecmp(a.c_str(), b.c_str()) == 0;
 }
 
 Client::Client(base::dbus::Connection* bus)
@@ -218,7 +213,7 @@ std::string Client::listedAccessPoint(const std::string& device, const VariantMa
         if (found == object->second.end())
             continue;
         const VariantMap& listed = found->second;
-        if (!bssid.empty() && equalsIgnoringCase(toString(value(listed, "HwAddress")), bssid))
+        if (!bssid.empty() && base::strings::equalsIgnoreAsciiCase(toString(value(listed, "HwAddress")), bssid))
             return path;
 
         const int strength = toInt(value(listed, "Strength"));

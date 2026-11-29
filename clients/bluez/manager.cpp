@@ -15,6 +15,7 @@
 #include <utility>
 
 #include "base/event_loop.h"
+#include "base/strings.h"
 #include "framework_i18n.h"
 
 using namespace cutefish::base;
@@ -699,12 +700,6 @@ void Manager::mediaCommand(BluetoothObject* device, const std::string& command)
     fail(tr("This device has no media player."));
 }
 
-static std::string lower(std::string text)
-{
-    std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) { return char(std::tolower(c)); });
-    return text;
-}
-
 static std::string trimmed(const std::string& text)
 {
     const auto first = text.find_first_not_of(" \t\n\r\f\v");
@@ -724,7 +719,7 @@ void Manager::readDeviceInformation(BluetoothObject* device)
     for (const auto& [path, entry] : m_objects) {
         if (!path.starts_with(device->path() + "/") || !entry->hasInterface(kGattCharacteristicInterface))
             continue;
-        const std::string uuid = lower(entry->value(kGattCharacteristicInterface, "UUID").value<std::string>());
+        const std::string uuid = base::strings::toAsciiLower(entry->value(kGattCharacteristicInterface, "UUID").value<std::string>());
         const bool model = uuid == modelNumberUuid;
         if (!model && uuid != firmwareRevisionUuid)
             continue;
