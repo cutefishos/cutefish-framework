@@ -26,7 +26,7 @@ Appearance::Appearance()
     }
     for (const char* member : {"darkModeChanged", "darkModeScheduleChanged", "wallpaperChanged",
                                "userWallpapersChanged", "wallpaperFoldersChanged", "continuousCornersChanged",
-                               "reduceTransparencyChanged", "coloredWindowControlsChanged", "accentColorChanged", "backgroundTypeChanged",
+                               "reduceTransparencyChanged", "coloredWindowControlsChanged", "disableGlassChanged", "forceFocusNewWindowChanged", "reduceMotionChanged", "accentColorChanged", "backgroundTypeChanged",
                                "backgroundColorChanged", "cursorThemeChanged", "cursorSizeChanged",
                                "iconThemeChanged", "systemFontPointSizeChanged", "systemFontChanged"}) {
         m_matches.push_back(m_service.onSignal(member, [this](const dbus::Message&) { reload(); }));
@@ -121,6 +121,36 @@ bool Appearance::coloredWindowControls() const
 void Appearance::setColoredWindowControls(bool colored)
 {
     m_service.send("setColoredWindowControls", colored);
+}
+
+bool Appearance::disableGlass() const
+{
+    return value<bool>("disableGlass", false);
+}
+
+void Appearance::setDisableGlass(bool disable)
+{
+    m_service.send("setDisableGlass", disable);
+}
+
+bool Appearance::forceFocusNewWindow() const
+{
+    return value<bool>("forceFocusNewWindow", false);
+}
+
+void Appearance::setForceFocusNewWindow(bool force)
+{
+    m_service.send("setForceFocusNewWindow", force);
+}
+
+bool Appearance::reduceMotion() const
+{
+    return value<bool>("reduceMotion", false);
+}
+
+void Appearance::setReduceMotion(bool reduce)
+{
+    m_service.send("setReduceMotion", reduce);
 }
 
 int Appearance::accentColor() const
