@@ -1,0 +1,1476 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: cutefish-framework\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"POT-Creation-Date: 2026-10-19 23:15+0800\n"
+"PO-Revision-Date: 2026-10-19 23:15+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: clients/accounts/accounts_manager.cpp
+msgid "The accounts service cannot be reached"
+msgstr "Käyttäjätilipalveluun ei saada yhteyttä"
+
+#: clients/accounts/accounts_manager.cpp
+msgid "Created user was removed"
+msgstr "Luotu käyttäjä poistettiin"
+
+#. TRANSLATORS: a sound setting that failed, then why, such as "Set device volume: Permission denied".
+#: clients/audio/backend.cpp
+#, python-brace-format
+msgid "{operation}: {error}"
+msgstr "{operation}: {error}"
+
+#: clients/audio/backend.cpp
+msgid "Set device volume"
+msgstr "Aseta laitteen äänenvoimakkuus"
+
+#: clients/audio/backend.cpp
+msgid "Set audio properties"
+msgstr "Aseta ääniominaisuudet"
+
+#: clients/audio/backend.cpp
+msgid "Set default device"
+msgstr "Aseta oletuslaite"
+
+#: clients/audio/backend.cpp
+msgid "Set device profile"
+msgstr "Aseta laitteen profiili"
+
+#: clients/audio/backend.cpp
+msgid "Set device route"
+msgstr "Aseta laitteen reititys"
+
+#: clients/audio/backend.cpp
+msgid "Move audio stream"
+msgstr "Siirrä äänivirtaa"
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Cannot unblock Bluetooth: {error}"
+msgstr "Bluetoothin estoa ei voi poistaa: {error}"
+
+#: clients/bluez/manager.cpp
+msgid "The device didn't finish pairing in time. Try again."
+msgstr "Laiteparin muodostaminen ei valmistunut ajoissa. Yritä uudelleen."
+
+#: clients/bluez/manager.cpp
+msgid "The system D-Bus connection is unavailable."
+msgstr "Järjestelmän D-Bus-yhteys ei ole käytettävissä."
+
+#: clients/bluez/manager.cpp
+msgid "Bluetooth is blocked by a hardware switch."
+msgstr "Laitteistokytkin estää Bluetoothin käytön."
+
+#: clients/bluez/manager.cpp
+msgid "The Bluetooth service is unavailable."
+msgstr "Bluetooth-palvelu ei ole käytettävissä."
+
+#: clients/bluez/manager.cpp
+msgid "Bluetooth couldn't complete the request."
+msgstr "Bluetooth ei pystynyt suorittamaan pyyntöä."
+
+#: clients/bluez/manager.cpp
+msgid "This device is no longer available."
+msgstr "Tämä laite ei ole enää käytettävissä."
+
+#: clients/bluez/manager.cpp
+msgid "The device is busy. Try again in a moment."
+msgstr "Laite on varattu. Yritä hetken kuluttua uudelleen."
+
+#: clients/bluez/manager.cpp
+msgid "Bluetooth isn't ready yet. Try again in a moment."
+msgstr "Bluetooth ei ole vielä valmis. Yritä hetken kuluttua uudelleen."
+
+#: clients/bluez/manager.cpp
+msgid "This device has no media player."
+msgstr "Tässä laitteessa ei ole mediasoitinta."
+
+#: clients/bluez/manager.cpp
+msgid "Cannot export the Bluetooth pairing agent: no system bus."
+msgstr "Bluetooth-laitepariagenttia ei voi viedä: järjestelmäväylää ei ole."
+
+#: clients/bluez/manager.cpp
+msgid "Cannot export the Bluetooth pairing agent."
+msgstr "Bluetooth-laitepariagenttia ei voi viedä."
+
+#: clients/bluez/manager.cpp
+msgid "Enter a PIN containing 1–16 bytes."
+msgstr "Anna 1–16 tavun PIN-koodi."
+
+#: clients/bluez/manager.cpp
+msgid "Enter a passkey containing 1–6 digits."
+msgstr "Anna 1–6 numeron tunnusavain."
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Couldn't connect to {device}"
+msgstr "Laitteeseen {device} ei saatu yhteyttä"
+
+#: clients/bluez/manager.cpp
+msgid "Couldn't connect to the device"
+msgstr "Laitteeseen ei saatu yhteyttä"
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Couldn't disconnect {device}"
+msgstr "Yhteyttä laitteeseen {device} ei voitu katkaista"
+
+#: clients/bluez/manager.cpp
+msgid "Couldn't disconnect the device"
+msgstr "Yhteyttä laitteeseen ei voitu katkaista"
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Couldn't pair with {device}"
+msgstr "Laitteen {device} kanssa ei voitu muodostaa laiteparia"
+
+#: clients/bluez/manager.cpp
+msgid "Couldn't pair with the device"
+msgstr "Laitteen kanssa ei voitu muodostaa laiteparia"
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Couldn't forget {device}"
+msgstr "Laitetta {device} ei voitu unohtaa"
+
+#: clients/bluez/manager.cpp
+msgid "Couldn't forget the device"
+msgstr "Laitetta ei voitu unohtaa"
+
+#: clients/bluez/manager.cpp
+msgid "Try again. If it keeps failing, turn the device off and on again."
+msgstr "Yritä uudelleen. Jos ongelma jatkuu, sammuta laite ja käynnistä se uudelleen."
+
+#: clients/bluez/manager.cpp
+msgid "The device didn't respond in time. Make sure it is turned on and nearby."
+msgstr "Laite ei vastannut ajoissa. Varmista, että se on päällä ja lähellä."
+
+#: clients/bluez/manager.cpp
+msgid "The device didn't respond. Make sure it is turned on, nearby, and not connected to another device."
+msgstr "Laite ei vastannut. Varmista, että se on päällä, lähellä eikä yhdistettynä toiseen laitteeseen."
+
+#: clients/bluez/manager.cpp
+msgid "The device no longer recognizes this computer. Forget the device and pair it again."
+msgstr "Laite ei enää tunnista tätä tietokonetta. Unohda laite ja muodosta laitepari uudelleen."
+
+#: clients/bluez/manager.cpp
+msgid "Pairing failed. Make sure the code matches on both devices and try again."
+msgstr "Laiteparin muodostus epäonnistui. Varmista, että koodi täsmää molemmissa laitteissa, ja yritä uudelleen."
+
+#: clients/bluez/manager.cpp
+msgid "The device declined the request."
+msgstr "Laite hylkäsi pyynnön."
+
+#: clients/bluez/manager.cpp
+msgid "The device refused the connection."
+msgstr "Laite torjui yhteyden."
+
+#: clients/bluez/manager.cpp
+msgid "The device has no features this computer can use."
+msgstr "Laitteessa ei ole tämän tietokoneen käyttämiä ominaisuuksia."
+
+#: clients/bluez/manager.cpp
+msgid "Bluetooth is turned off."
+msgstr "Bluetooth on poistettu käytöstä."
+
+#: clients/bluez/manager.cpp
+msgid "Too many devices are connected. Disconnect one and try again."
+msgstr "Liitettyjä laitteita on liikaa. Katkaise yhteys yhteen laitteeseen ja yritä uudelleen."
+
+#: clients/bluez/manager.cpp
+msgid "The device ended the connection."
+msgstr "Laite katkaisi yhteyden."
+
+#: clients/bluez/manager.cpp
+msgid "The connection was interrupted. Try again."
+msgstr "Yhteys katkesi. Yritä uudelleen."
+
+#: clients/display/display_client.cpp
+msgid "The display operation timed out."
+msgstr "Näyttötoiminnon aikakatkaisu."
+
+#: clients/display/display_client.cpp
+msgid "The display service restarted."
+msgstr "Näyttöpalvelu käynnistyi uudelleen."
+
+#: clients/display/display_client.cpp
+msgid "Unexpected display state."
+msgstr "Odottamaton näyttötila."
+
+#: clients/display/output_model.cpp
+msgid "Built-in Display"
+msgstr "Sisäinen näyttö"
+
+#. TRANSLATORS: a monitor and the port it is plugged into, such as "DELL U2720Q (DP-1)".
+#: clients/display/output_model.cpp
+#, python-brace-format
+msgid "{name} ({connector})"
+msgstr "{name} ({connector})"
+
+#. TRANSLATORS: a screen resolution in pixels, such as "1920 × 1080".
+#: clients/display/output_model.cpp
+#, python-brace-format
+msgid "{width} × {height}"
+msgstr "{width} × {height}"
+
+#. TRANSLATORS: a refresh rate, such as "60.00 Hz".
+#: clients/display/output_model.cpp
+#, python-brace-format
+msgid "{rate} Hz"
+msgstr "{rate} Hz"
+
+#. TRANSLATORS: the choice that shows other content on this display instead of mirroring another one.
+#: clients/display/output_model.cpp
+msgid "Extend"
+msgstr "Laajenna"
+
+#: clients/display/screen.cpp
+msgid "The display service is unavailable."
+msgstr "Näyttöpalvelu ei ole käytettävissä."
+
+#: clients/display/screen.cpp
+msgid "Displays changed. The previous draft was discarded."
+msgstr "Näytöt muuttuivat. Edellinen luonnos hylättiin."
+
+#: clients/networkmanager/handler.cpp
+msgid "The hotspot could not be started. The Wi-Fi adapter may not support it on this channel or with this password."
+msgstr "Yhteyspistettä ei voitu käynnistää. Wi-Fi-sovitin ei ehkä tue sitä tällä kanavalla tai tällä salasanalla."
+
+#: clients/networkmanager/handler.cpp
+msgid "No Wi-Fi adapter can run a hotspot."
+msgstr "Mikään Wi-Fi-sovitin ei voi toimia yhteyspisteenä."
+
+#: clients/networkmanager/handler.cpp
+msgid "No VPN plugin can read this file. Install the one for your VPN, for example network-manager-openvpn for OpenVPN."
+msgstr "Mikään VPN-liitännäinen ei voi lukea tätä tiedostoa. Asenna VPN:ääsi vastaava liitännäinen, esimerkiksi OpenVPNille network-manager-openvpn."
+
+#: clients/networkmanager/handler.cpp
+msgid "This file isn't a VPN configuration this system can read."
+msgstr "Tämä tiedosto ei ole järjestelmän luettavissa oleva VPN-määritys."
+
+#: clients/networkmanager/handler.cpp
+msgid "nmcli, which reads VPN files, is not installed."
+msgstr "VPN-tiedostoja lukevaa nmcli:tä ei ole asennettu."
+
+#: clients/networkmanager/handler.cpp
+msgid "The private key can't be read, so the file would be incomplete."
+msgstr "Yksityistä avainta ei voi lukea, joten tiedosto jäisi puutteelliseksi."
+
+#: clients/networkmanager/handler.cpp
+msgid "The file can't be written."
+msgstr "Tiedostoon ei voi kirjoittaa."
+
+#: clients/networkmanager/handler.cpp
+msgid "nmcli, which writes VPN files, is not installed."
+msgstr "VPN-tiedostoja kirjoittavaa nmcli:tä ei ole asennettu."
+
+#: clients/networkmanager/handler.cpp
+msgid "The VPN couldn't be written to a file."
+msgstr "VPN:ää ei voitu kirjoittaa tiedostoon."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Automatic (DHCP)"
+msgstr "Automaattinen (DHCP)"
+
+#: clients/networkmanager/ip_utils.cpp clients/networkmanager/vpn_schema.cpp
+msgid "Automatic"
+msgstr "Automaattinen"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Manual"
+msgstr "Manuaalinen"
+
+#: clients/networkmanager/ip_utils.cpp clients/networkmanager/vpn_schema.cpp
+msgid "Off"
+msgstr "Pois"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "DHCP Only"
+msgstr "Vain DHCP"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Link-Local Only"
+msgstr "Vain linkkipaikallinen"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Shared to Other Computers"
+msgstr "Jaettu muille tietokoneille"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Left to the System"
+msgstr "Järjestelmän hallintaan"
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{address} isn't an IPv4 address."
+msgstr "{address} ei ole IPv4-osoite."
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{address} isn't an IPv6 address."
+msgstr "{address} ei ole IPv6-osoite."
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{mask} isn't a subnet mask."
+msgstr "{mask} ei ole aliverkon peite."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "The prefix length must be a number from 1 to 128."
+msgstr "Etuliitteen pituuden on oltava luku väliltä 1–128."
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{address} isn't a router address."
+msgstr "{address} ei ole reitittimen osoite."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "IPv4 name servers need IPv4 set to automatic or manual."
+msgstr "IPv4-nimipalvelimet edellyttävät, että IPv4 on asetettu automaattiseksi tai manuaaliseksi."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "IPv6 name servers need IPv6 set to automatic or manual."
+msgstr "IPv6-nimipalvelimet edellyttävät, että IPv6 on asetettu automaattiseksi tai manuaaliseksi."
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{address} isn't a name server address."
+msgstr "{address} ei ole nimipalvelimen osoite."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Fill in the address and subnet mask."
+msgstr "Täytä osoite ja aliverkon peite."
+
+#. TRANSLATORS: a network and the adapter it is on, such as "Home (wlan0)".
+#: clients/networkmanager/network_model.cpp
+#, python-brace-format
+msgid "{name} ({device})"
+msgstr "{name} ({device})"
+
+#: clients/networkmanager/network_model.cpp
+#, python-brace-format
+msgid "Install {package} to use this VPN."
+msgstr "Asenna {package} käyttääksesi tätä VPN:ää."
+
+#: clients/networkmanager/network_model.cpp
+msgid "Signing in to OpenConnect VPNs isn't supported yet."
+msgstr "OpenConnect-VPN-yhteyksiin kirjautumista ei vielä tueta."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Authentication methods"
+msgstr "Todennustavat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Encryption and compression"
+msgstr "Salaus ja pakkaus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Point-to-point encryption"
+msgstr "Pisteestä pisteeseen -salaus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Not required"
+msgstr "Ei pakollinen"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Any"
+msgstr "Mikä tahansa"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "128-bit"
+msgstr "128-bittinen"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "40-bit"
+msgstr "40-bittinen"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Stateful encryption"
+msgstr "Tilallinen salaus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "BSD compression"
+msgstr "BSD-pakkaus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Deflate compression"
+msgstr "Deflate-pakkaus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TCP header compression"
+msgstr "TCP-otsakkeen pakkaus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Link"
+msgstr "Linkki"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Send PPP echo packets"
+msgstr "Lähetä PPP-kaikupaketteja"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Default"
+msgstr "Oletus"
+
+#: clients/networkmanager/vpn_schema.cpp
+#, python-brace-format
+msgid "DH group {number}"
+msgstr "DH-ryhmä {number}"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server"
+msgstr "Palvelin"
+
+#. TRANSLATORS: keep "host[:port[:proto]]" as it is; it is the syntax the field takes.
+#: clients/networkmanager/vpn_schema.cpp
+msgid "host[:port[:proto]], several separated by commas"
+msgstr "isäntä[:portti[:protokolla]], useat pilkuin eroteltuina"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Sign in with"
+msgstr "Kirjaudu käyttäen"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User name and password"
+msgstr "Käyttäjänimi ja salasana"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificates"
+msgstr "Varmenteet"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User name, password and certificates"
+msgstr "Käyttäjänimi, salasana ja varmenteet"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Static key"
+msgstr "Staattinen avain"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User name"
+msgstr "Käyttäjänimi"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Password"
+msgstr "Salasana"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "CA certificate"
+msgstr "Varmentajan varmenne"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User certificate"
+msgstr "Käyttäjän varmenne"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Private key"
+msgstr "Yksityinen avain"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Private key password"
+msgstr "Yksityisen avaimen salasana"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Key direction"
+msgstr "Avaimen suunta"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "None"
+msgstr "Ei mitään"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote IP address"
+msgstr "Etä-IP-osoite"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local IP address"
+msgstr "Paikallinen IP-osoite"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "General"
+msgstr "Yleiset"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Port"
+msgstr "Portti"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Use TCP"
+msgstr "Käytä TCP:tä"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Device type"
+msgstr "Laitteen tyyppi"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Device name"
+msgstr "Laitteen nimi"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Tunnel MTU"
+msgstr "Tunnelin MTU"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "UDP fragment size"
+msgstr "UDP-fragmentin koko"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Restrict TCP maximum segment size"
+msgstr "Rajoita TCP-segmentin enimmäiskokoa"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Path MTU discovery"
+msgstr "Polun MTU:n tunnistus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Never"
+msgstr "Ei koskaan"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "When possible"
+msgstr "Kun mahdollista"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Always"
+msgstr "Aina"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Renegotiate every (seconds)"
+msgstr "Neuvottele uudelleen (sekuntia)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Compression"
+msgstr "Pakkaus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Allow compression"
+msgstr "Salli pakkaus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Incoming only"
+msgstr "Vain saapuva"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Both ways"
+msgstr "Molempiin suuntiin"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "No"
+msgstr "Ei"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Pick servers at random"
+msgstr "Valitse palvelimet satunnaisesti"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Randomise server host names"
+msgstr "Satunnaista palvelinten isäntänimet"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Allow pulled host names"
+msgstr "Salli palvelimen tarjoamat isäntänimet"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPv6 inside the tunnel"
+msgstr "IPv6 tunnelin sisällä"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Accept the server from any address"
+msgstr "Hyväksy palvelin mistä tahansa osoitteesta"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Send client details to the server"
+msgstr "Lähetä asiakastiedot palvelimelle"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Ping every (seconds)"
+msgstr "Ping-väli (sekuntia)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Exit without a ping after (seconds)"
+msgstr "Katkaise ilman ping-vastausta (sekuntia)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Restart without a ping after (seconds)"
+msgstr "Käynnistä uudelleen ilman ping-vastausta (sekuntia)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Connection timeout (seconds)"
+msgstr "Yhteyden aikakatkaisu (sekuntia)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Maximum routes"
+msgstr "Reittien enimmäismäärä"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Security"
+msgstr "Suojaus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Cipher"
+msgstr "Salausalgoritmi"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Data ciphers"
+msgstr "Datan salausalgoritmit"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Data cipher fallback"
+msgstr "Datan varasalausalgoritmi"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Disable cipher negotiation"
+msgstr "Poista salausalgoritmista neuvottelu käytöstä"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "HMAC authentication"
+msgstr "HMAC-todennus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Key size (bits)"
+msgstr "Avaimen koko (bittiä)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Revocation list file"
+msgstr "Kumoamisluettelon tiedosto"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Revocation list directory"
+msgstr "Kumoamisluettelon kansio"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server certificate name"
+msgstr "Palvelinvarmenteen nimi"
+
+#. TRANSLATORS: keep the "name:", "subject:" and "name-prefix:" prefixes as they are.
+#: clients/networkmanager/vpn_schema.cpp
+msgid "name:vpn.example.com, subject:… or name-prefix:…"
+msgstr "name:vpn.example.com, subject:… tai name-prefix:…"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server certificate usage"
+msgstr "Palvelinvarmenteen käyttötarkoitus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Not checked"
+msgstr "Ei tarkistettu"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Client"
+msgstr "Asiakas"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Netscape certificate type"
+msgstr "Netscape-varmennetyyppi"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS authentication key"
+msgstr "TLS-todennusavain"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS key direction"
+msgstr "TLS-avaimen suunta"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS encryption key"
+msgstr "TLS-salausavain"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS encryption key (v2)"
+msgstr "TLS-salausavain (v2)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Extra certificates"
+msgstr "Lisävarmenteet"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS cipher"
+msgstr "TLS-salausalgoritmi"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Minimum TLS version"
+msgstr "TLS:n vähimmäisversio"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Or the highest the server supports"
+msgstr "Tai palvelimen tukema uusin versio"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Maximum TLS version"
+msgstr "TLS:n enimmäisversio"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy"
+msgstr "Välityspalvelin"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy server"
+msgstr "Välityspalvelin"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy port"
+msgstr "Välityspalvelimen portti"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Retry indefinitely"
+msgstr "Yritä uudelleen loputtomasti"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy user name"
+msgstr "Välityspalvelimen käyttäjänimi"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy password"
+msgstr "Välityspalvelimen salasana"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Group name"
+msgstr "Ryhmän nimi"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Group password"
+msgstr "Ryhmän salasana"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Hybrid authentication"
+msgstr "Yhdistelmätodennus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Domain"
+msgstr "Toimialue"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Vendor"
+msgstr "Valmistaja"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Application version"
+msgstr "Sovelluksen versio"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Interface MTU"
+msgstr "Liitännän MTU"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Weak encryption (single DES)"
+msgstr "Heikko salaus (single DES)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "No encryption"
+msgstr "Ei salausta"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Weak authentication"
+msgstr "Heikko todennus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Weak encryption"
+msgstr "Heikko salaus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "NAT traversal"
+msgstr "NAT-läpikulku"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "NAT-T when detected"
+msgstr "NAT-T havaittaessa"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "NAT-T always"
+msgstr "NAT-T aina"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IKE DH group"
+msgstr "IKEn DH-ryhmä"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Perfect forward secrecy"
+msgstr "Täydellinen avainten salaisuus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "As the server says"
+msgstr "Palvelimen ilmoittama"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local port"
+msgstr "Paikallinen portti"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Dead peer detection (seconds, 0 is off)"
+msgstr "Vastapuolen tavoittamattomuuden tunnistus (sekuntia, 0 poistaa käytöstä)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "NT domain"
+msgstr "NT-toimialue"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPsec tunnel to the server"
+msgstr "IPsec-tunneli palvelimeen"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server identity"
+msgstr "Palvelimen tunniste"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine authentication"
+msgstr "Laitteen todennus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Pre-shared key"
+msgstr "Esijaettu avain"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine CA certificate"
+msgstr "Laitteen varmentajan varmenne"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine certificate"
+msgstr "Laitteen varmenne"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine private key"
+msgstr "Laitteen yksityinen avain"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine key password"
+msgstr "Laitteen avaimen salasana"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 1 algorithms"
+msgstr "Vaiheen 1 algoritmit"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 2 algorithms"
+msgstr "Vaiheen 2 algoritmit"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 1 lifetime (seconds)"
+msgstr "Vaiheen 1 kesto (sekuntia)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 2 lifetime (seconds)"
+msgstr "Vaiheen 2 kesto (sekuntia)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Force UDP encapsulation"
+msgstr "Pakota UDP-kapselointi"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IP compression"
+msgstr "IP-pakkaus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Use IKEv2"
+msgstr "Käytä IKEv2:ta"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Disable perfect forward secrecy"
+msgstr "Poista täydellinen avainten salaisuus käytöstä"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Multilink MRRU"
+msgstr "Multilink-MRRU"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Use a random source port"
+msgstr "Käytä satunnaista lähdeporttia"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "PPP unit number"
+msgstr "PPP-yksikön numero"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server CA certificate"
+msgstr "Palvelimen varmentajan varmenne"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Revocation list"
+msgstr "Kumoamisluettelo"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Ignore certificate warnings"
+msgstr "Ohita varmennevaroitukset"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS hostname extension"
+msgstr "TLS-isäntänimilaajennus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Identity"
+msgstr "Tunniste"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Verify the server name by"
+msgstr "Vahvista palvelimen nimi käyttäen"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Nothing"
+msgstr "Ei mitään"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Subject"
+msgstr "Aihe"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Name"
+msgstr "Nimi"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Name suffix"
+msgstr "Nimen jälkiliite"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Expected server name"
+msgstr "Odotettu palvelinnimi"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Check key usage"
+msgstr "Tarkista avaimen käyttötarkoitus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User name and password (EAP)"
+msgstr "Käyttäjänimi ja salasana (EAP)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate"
+msgstr "Varmenne"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate (EAP-TLS)"
+msgstr "Varmenne (EAP-TLS)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate and private key"
+msgstr "Varmenne ja yksityinen avain"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate and SSH agent"
+msgstr "Varmenne ja SSH-agentti"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Smart card"
+msgstr "Älykortti"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate from"
+msgstr "Varmenteen lähde"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "A file"
+msgstr "Tiedosto"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "The SSH agent"
+msgstr "SSH-agentti"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "A smart card"
+msgstr "Älykortti"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Client identity"
+msgstr "Asiakkaan tunniste"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Options"
+msgstr "Valinnat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server port"
+msgstr "Palvelimen portti"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Request an inner IP address"
+msgstr "Pyydä sisäistä IP-osoitetta"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enforce UDP encapsulation"
+msgstr "Pakota UDP-kapselointi"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Custom algorithm proposals"
+msgstr "Mukautetut algoritmiehdotukset"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IKE proposal"
+msgstr "IKE-ehdotus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "ESP proposal"
+msgstr "ESP-ehdotus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local traffic selectors"
+msgstr "Paikalliset liikenteen valitsimet"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote traffic selectors"
+msgstr "Etäliikenteen valitsimet"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Group password and user name (IKEv1)"
+msgstr "Ryhmän salasana ja käyttäjänimi (IKEv1)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate (IKEv2)"
+msgstr "Varmenne (IKEv2)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate name"
+msgstr "Varmenteen nimi"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 1 lifetime"
+msgstr "Vaiheen 1 kesto"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 2 lifetime"
+msgstr "Vaiheen 2 kesto"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Disable rekeying"
+msgstr "Poista avainten vaihto käytöstä"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Authenticate by"
+msgstr "Todennustapa"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "RSA signature"
+msgstr "RSA-allekirjoitus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Networks"
+msgstr "Verkot"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local subnet"
+msgstr "Paikallinen aliverkko"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote subnet"
+msgstr "Etäaliverkko"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Allow narrowing"
+msgstr "Salli kaventaminen"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Mobility (MOBIKE)"
+msgstr "Liikkuvuus (MOBIKE)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Don't ask the server for an address"
+msgstr "Älä pyydä osoitetta palvelimelta"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IKE fragmentation"
+msgstr "IKE-pirstominen"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Forced"
+msgstr "Pakotettu"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPsec interface"
+msgstr "IPsec-liitäntä"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Dead peer detection"
+msgstr "Vastapuolen tavoittamattomuuden tunnistus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Delay (seconds)"
+msgstr "Viive (sekuntia)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Timeout (seconds)"
+msgstr "Aikakatkaisu (sekuntia)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Action"
+msgstr "Toiminto"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Hold"
+msgstr "Pidä"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Clear"
+msgstr "Tyhjennä"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Restart"
+msgstr "Käynnistä uudelleen"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server certificate"
+msgstr "Palvelinvarmenne"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server CA"
+msgstr "Palvelimen varmentaja"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Send the certificate"
+msgstr "Lähetä varmenne"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "If asked"
+msgstr "Pyydettäessä"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Accept certificates without the identity"
+msgstr "Hyväksy varmenteet ilman tunnistetta"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Trusted certificate fingerprint"
+msgstr "Luotetun varmenteen sormenjälki"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Realm"
+msgstr "Toimialue"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Ask for a one-time password"
+msgstr "Pyydä kertakäyttösalasanaa"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Two-factor authentication"
+msgstr "Kaksivaiheinen todennus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Key file"
+msgstr "Avaintiedosto"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Netmask"
+msgstr "Verkon peite"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPv6 addresses too"
+msgstr "Myös IPv6-osoitteet"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote IPv6 address"
+msgstr "Etä-IPv6-osoite"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local IPv6 address"
+msgstr "Paikallinen IPv6-osoite"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPv6 prefix"
+msgstr "IPv6-etuliite"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote user name"
+msgstr "Etäkäyttäjänimi"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote device number"
+msgstr "Etälaitteen numero"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TAP device"
+msgstr "TAP-laite"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "No default route"
+msgstr "Ei oletusreittiä"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Extra SSH options"
+msgstr "SSH-lisäasetukset"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Tunnel domain"
+msgstr "Tunnelin toimialue"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Name server"
+msgstr "Nimipalvelin"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Fragment size"
+msgstr "Fragmentin koko"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Protocol"
+msgstr "Protokolla"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Cisco AnyConnect or openconnect"
+msgstr "Cisco AnyConnect tai openconnect"
+
+#. TRANSLATORS: keep "http://" and "socks://" as they are.
+#: clients/networkmanager/vpn_schema.cpp
+msgid "http://… or socks://…"
+msgstr "http://… tai socks://…"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User agent"
+msgstr "Käyttäjäagentti"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Reported operating system"
+msgstr "Ilmoitettu käyttöjärjestelmä"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Linux 64-bit"
+msgstr "Linux 64-bittinen"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Disable UDP (DTLS)"
+msgstr "Poista UDP (DTLS) käytöstä"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Refuse invalid server certificates"
+msgstr "Hylkää virheelliset palvelinvarmenteet"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Private key passphrase from the file system ID"
+msgstr "Yksityisen avaimen tunnuslause tiedostojärjestelmän tunnisteesta"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Trojan"
+msgstr "Troijalainen"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Run the server's compliance script"
+msgstr "Suorita palvelimen vaatimustenmukaisuusskripti"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Wrapper script"
+msgstr "Käärintäskripti"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Software token"
+msgstr "Ohjelmistotunniste"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Token"
+msgstr "Tunniste"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "RSA SecurID from ~/.stokenrc"
+msgstr "RSA SecurID tiedostosta ~/.stokenrc"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Token secret"
+msgstr "Tunnisteen salaisuus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the server."
+msgstr "Anna palvelin."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the group name."
+msgstr "Anna ryhmän nimi."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the remote IP address."
+msgstr "Anna etä-IP-osoite."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the local IP address."
+msgstr "Anna paikallinen IP-osoite."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the netmask."
+msgstr "Anna verkkopeite."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the tunnel domain."
+msgstr "Anna tunnelin toimialue."
+
+#: clients/networkmanager/vpn_schema.cpp
+#, python-brace-format
+msgid "Fill in “{field}”."
+msgstr "Täytä kenttä ”{field}”."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "This kind of VPN can't be set up by hand."
+msgstr "Tämänlaista VPN:ää ei voi määrittää käsin."
+
+#: clients/networkmanager/vpn_schema.cpp
+#, python-brace-format
+msgid "{field} must be a number from {minimum} to {maximum}."
+msgstr "Kentän {field} arvon on oltava luku väliltä {minimum}–{maximum}."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The network connection was interrupted."
+msgstr "Verkkoyhteys katkesi."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service stopped unexpectedly."
+msgstr "VPN-palvelu pysähtyi odottamatta."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service returned invalid configuration."
+msgstr "VPN-palvelu palautti virheellisen määrityksen."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The connection attempt timed out."
+msgstr "Yhteysyrityksen aikakatkaisu."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service did not start in time."
+msgstr "VPN-palvelu ei käynnistynyt ajoissa."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service failed to start."
+msgstr "VPN-palvelun käynnistäminen epäonnistui."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "Sign-in failed. Check the user name and password."
+msgstr "Kirjautuminen epäonnistui. Tarkista käyttäjänimi ja salasana."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service reported an error."
+msgstr "VPN-palvelu ilmoitti virheestä."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "DNS tunnel (iodine)"
+msgstr "DNS-tunneli (iodine)"
+
+#. TRANSLATORS: {key} is a WireGuard setting as written in the file, such as "PrivateKey".
+#: clients/networkmanager/vpn_utils.cpp
+#, python-brace-format
+msgid "Line {line} has an invalid {key}."
+msgstr "Rivillä {line} on virheellinen {key}."
+
+#: clients/networkmanager/vpn_utils.cpp
+#, python-brace-format
+msgid "Line {line} isn't part of a WireGuard configuration."
+msgstr "Rivi {line} ei kuulu WireGuard-määritykseen."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The configuration has no private key."
+msgstr "Määrityksessä ei ole yksityistä avainta."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "A peer has no public key."
+msgstr "Vertaislaitteelta puuttuu julkinen avain."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "Enter the private key."
+msgstr "Anna yksityinen avain."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The private key isn't a WireGuard key."
+msgstr "Yksityinen avain ei ole WireGuard-avain."
+
+#: clients/networkmanager/vpn_utils.cpp
+#, python-brace-format
+msgid "{address} isn't an address with a prefix, like 10.0.0.2/24."
+msgstr "{address} ei ole etuliitteellinen osoite, kuten 10.0.0.2/24."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "Enter the address."
+msgstr "Anna osoite."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The listen port must be a number up to 65535."
+msgstr "Kuunteluportin on oltava enintään 65535."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The firewall mark must be a number."
+msgstr "Palomerkinnän on oltava luku."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The MTU must be a number."
+msgstr "MTU:n on oltava luku."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "Add the server as a peer."
+msgstr "Lisää palvelin vertaislaitteeksi."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "A peer's public key isn't a WireGuard key."
+msgstr "Vertaislaitteen julkinen avain ei ole WireGuard-avain."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "A peer's preshared key isn't a WireGuard key."
+msgstr "Vertaislaitteen esijaettu avain ei ole WireGuard-avain."
+
+#: clients/networkmanager/vpn_utils.cpp
+#, python-brace-format
+msgid "{address} isn't a network, like 10.0.0.0/24."
+msgstr "{address} ei ole verkko-osoite, kuten 10.0.0.0/24."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The keepalive must be a number of seconds up to 65535."
+msgstr "Ylläpitovälin on oltava enintään 65535 sekuntia."
+
+#. TRANSLATORS: a Wi-Fi network's security type.
+#: clients/networkmanager/wifi_utils.cpp
+msgid "Insecure"
+msgstr "Suojaamaton"
+
+#: clients/networkmanager/wifi_utils.cpp
+msgid "Dynamic WEP"
+msgstr "Dynaaminen WEP"
+
+#. TRANSLATORS: a Wi-Fi network's security type.
+#: clients/networkmanager/wifi_utils.cpp
+msgid "Unknown"
+msgstr "Tuntematon"
+
+#. TRANSLATORS: why a folder can't be listed, then the folder, such as "Permission denied: /root".
+#: files/directory_lister.cpp
+#, python-brace-format
+msgid "{error}: {path}"
+msgstr "{error}: {path}"
+
+#: files/file_watcher.cpp
+#, python-brace-format
+msgid "Cannot watch {paths}; polling for changes"
+msgstr "Kohdetta {paths} ei voi tarkkailla. Muutoksia kysellään säännöllisesti."
+
+#. TRANSLATORS: the file an operation failed on, then why, such as "/tmp/a.txt: Permission denied".
+#: files/task.cpp
+#, python-brace-format
+msgid "{path}: {error}"
+msgstr "{path}: {error}"
+
+#: files/trash.cpp
+msgid "The original location is not known"
+msgstr "Alkuperäistä sijaintia ei tunneta"
+
+#: files/trash.cpp
+msgid "The original location is outside the volume it was deleted on"
+msgstr "Alkuperäinen sijainti on sen taltion ulkopuolella, jolta se poistettiin"
+
+#. TRANSLATORS: a disk without a label, named by its size, such as "16 GB Volume".
+#: files/volume_manager.cpp
+#, python-brace-format
+msgid "{size} Encrypted Volume"
+msgstr "{size} salattu taltio"
+
+#: files/volume_manager.cpp
+#, python-brace-format
+msgid "{size} Volume"
+msgstr "{size} taltio"
+
+#: files/volume_manager.cpp
+msgid "The device is locked."
+msgstr "Laite on lukittu."
+
+#: files/volume_manager.cpp
+msgid "The device does not support this operation."
+msgstr "Laite ei tue tätä toimintoa."
+
+#: files/volume_manager.cpp
+msgid "A device operation is already in progress."
+msgstr "Laitteessa on jo käynnissä toiminto."
+
+#: files/volume_manager.cpp
+msgid "The device is no longer available."
+msgstr "Laite ei ole enää käytettävissä."
