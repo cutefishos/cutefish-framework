@@ -50,6 +50,9 @@ public:
     // Frosted blur in place of the refracting glass.
     bool disableGlass() const;
     void setDisableGlass(bool disable);
+    // 0 automatic, 1 full quality, 2 best performance.
+    int effectLevel() const;
+    void setEffectLevel(int level);
     bool forceFocusNewWindow() const;
     void setForceFocusNewWindow(bool force);
     bool reduceMotion() const;

@@ -26,7 +26,7 @@ Appearance::Appearance()
     }
     for (const char* member : {"darkModeChanged", "darkModeScheduleChanged", "wallpaperChanged",
                                "userWallpapersChanged", "wallpaperFoldersChanged", "continuousCornersChanged",
-                               "reduceTransparencyChanged", "coloredWindowControlsChanged", "disableGlassChanged", "forceFocusNewWindowChanged", "reduceMotionChanged", "accentColorChanged", "backgroundTypeChanged",
+                               "reduceTransparencyChanged", "coloredWindowControlsChanged", "disableGlassChanged", "effectLevelChanged", "forceFocusNewWindowChanged", "reduceMotionChanged", "accentColorChanged", "backgroundTypeChanged",
                                "backgroundColorChanged", "cursorThemeChanged", "cursorSizeChanged",
                                "iconThemeChanged", "systemFontPointSizeChanged", "systemFontChanged"}) {
         m_matches.push_back(m_service.onSignal(member, [this](const dbus::Message&) { reload(); }));
@@ -131,6 +131,16 @@ bool Appearance::disableGlass() const
 void Appearance::setDisableGlass(bool disable)
 {
     m_service.send("setDisableGlass", disable);
+}
+
+int Appearance::effectLevel() const
+{
+    return value<int32_t>("effectLevel", 0);
+}
+
+void Appearance::setEffectLevel(int level)
+{
+    m_service.send("setEffectLevel", int32_t(level));
 }
 
 bool Appearance::forceFocusNewWindow() const
