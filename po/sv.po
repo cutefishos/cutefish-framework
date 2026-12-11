@@ -1,0 +1,1516 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: cutefish-framework\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos/cutefish-framework/issues\n"
+"POT-Creation-Date: 2026-10-19 23:15+0800\n"
+"PO-Revision-Date: 2026-12-03 21:16+0100\n"
+"Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
+"Language-Team: Swedish\n"
+"Language: sv_SE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: clients/accounts/accounts_manager.cpp
+msgid "The accounts service cannot be reached"
+msgstr "Kontotjänsten kan inte nås"
+
+#: clients/accounts/accounts_manager.cpp
+msgid "Created user was removed"
+msgstr "Den skapade användaren togs bort."
+
+#. TRANSLATORS: a sound setting that failed, then why, such as "Set device
+#. volume: Permission denied".
+#: clients/audio/backend.cpp
+#, python-brace-format
+msgid "{operation}: {error}"
+msgstr "{operation}: {error}"
+
+#: clients/audio/backend.cpp
+msgid "Set device volume"
+msgstr "Ställ in enhetens volym"
+
+#: clients/audio/backend.cpp
+msgid "Set audio properties"
+msgstr "Ställ in ljudegenskaper"
+
+#: clients/audio/backend.cpp
+msgid "Set default device"
+msgstr "Ställ in standardenhet"
+
+#: clients/audio/backend.cpp
+msgid "Set device profile"
+msgstr "Ställ in enhetsprofil"
+
+#: clients/audio/backend.cpp
+msgid "Set device route"
+msgstr "Ställ in enhetens ljudväg"
+
+#: clients/audio/backend.cpp
+msgid "Move audio stream"
+msgstr "Flytta ljudström"
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Cannot unblock Bluetooth: {error}"
+msgstr "Kan inte avblockera Bluetooth: {error}"
+
+#: clients/bluez/manager.cpp
+msgid "The device didn't finish pairing in time. Try again."
+msgstr "Enheten hann inte parkopplas inom tidsgränsen. Försök igen."
+
+#: clients/bluez/manager.cpp
+msgid "The system D-Bus connection is unavailable."
+msgstr "Systemets D-Bus-anslutning är inte tillgänglig."
+
+#: clients/bluez/manager.cpp
+msgid "Bluetooth is blocked by a hardware switch."
+msgstr "Bluetooth blockeras av en hårdvarubrytare."
+
+#: clients/bluez/manager.cpp
+msgid "The Bluetooth service is unavailable."
+msgstr "Bluetooth-tjänsten är inte tillgänglig."
+
+#: clients/bluez/manager.cpp
+msgid "Bluetooth couldn't complete the request."
+msgstr "Bluetooth kunde inte slutföra förfrågan."
+
+#: clients/bluez/manager.cpp
+msgid "This device is no longer available."
+msgstr "Den här enheten är inte längre tillgänglig."
+
+#: clients/bluez/manager.cpp
+msgid "The device is busy. Try again in a moment."
+msgstr "Enheten är upptagen. Försök igen om ett ögonblick."
+
+#: clients/bluez/manager.cpp
+msgid "Bluetooth isn't ready yet. Try again in a moment."
+msgstr "Bluetooth är inte redo ännu. Försök igen om ett ögonblick."
+
+#: clients/bluez/manager.cpp
+msgid "This device has no media player."
+msgstr "Den här enheten har ingen mediaspelare."
+
+#: clients/bluez/manager.cpp
+msgid "Cannot export the Bluetooth pairing agent: no system bus."
+msgstr "Kan inte exportera Bluetooth-parningsagenten: ingen systembuss."
+
+#: clients/bluez/manager.cpp
+msgid "Cannot export the Bluetooth pairing agent."
+msgstr "Det går inte att exportera Bluetooth-parningsagenten."
+
+#: clients/bluez/manager.cpp
+msgid "Enter a PIN containing 1–16 bytes."
+msgstr "Ange en PIN-kod som innehåller 1–16 byte."
+
+#: clients/bluez/manager.cpp
+msgid "Enter a passkey containing 1–6 digits."
+msgstr "Ange en parkopplingskod med 1–6 siffror."
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Couldn't connect to {device}"
+msgstr "Det gick inte att ansluta till {device}"
+
+#: clients/bluez/manager.cpp
+msgid "Couldn't connect to the device"
+msgstr "Det gick inte att ansluta till enheten"
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Couldn't disconnect {device}"
+msgstr "Det gick inte att koppla bort {device}"
+
+#: clients/bluez/manager.cpp
+msgid "Couldn't disconnect the device"
+msgstr "Det gick inte att koppla bort enheten"
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Couldn't pair with {device}"
+msgstr "Det gick inte att para ihop med {device}"
+
+#: clients/bluez/manager.cpp
+msgid "Couldn't pair with the device"
+msgstr "Det gick inte att para ihop med enheten"
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Couldn't forget {device}"
+msgstr "Kunde inte glömma {device}"
+
+#: clients/bluez/manager.cpp
+msgid "Couldn't forget the device"
+msgstr "Det gick inte att glömma enheten"
+
+#: clients/bluez/manager.cpp
+msgid "Try again. If it keeps failing, turn the device off and on again."
+msgstr ""
+"Försök igen. Om det fortsätter att misslyckas, stäng av enheten och sätt på "
+"den igen."
+
+#: clients/bluez/manager.cpp
+msgid ""
+"The device didn't respond in time. Make sure it is turned on and nearby."
+msgstr ""
+"Enheten svarade inte i tid. Se till att den är påslagen och i närheten."
+
+#: clients/bluez/manager.cpp
+msgid ""
+"The device didn't respond. Make sure it is turned on, nearby, and not "
+"connected to another device."
+msgstr ""
+"Enheten svarade inte. Se till att den är påslagen, i närheten och inte "
+"ansluten till en annan enhet."
+
+#: clients/bluez/manager.cpp
+msgid ""
+"The device no longer recognizes this computer. Forget the device and pair it"
+" again."
+msgstr ""
+"Enheten känner inte längre igen den här datorn. Ta bort parkopplingen och "
+"parkoppla enheten igen."
+
+#: clients/bluez/manager.cpp
+msgid ""
+"Pairing failed. Make sure the code matches on both devices and try again."
+msgstr ""
+"Parkopplingen misslyckades. Kontrollera att koden är densamma på båda "
+"enheterna och försök igen."
+
+#: clients/bluez/manager.cpp
+msgid "The device declined the request."
+msgstr "Enheten avvisade begäran."
+
+#: clients/bluez/manager.cpp
+msgid "The device refused the connection."
+msgstr "Enheten avvisade anslutningen."
+
+#: clients/bluez/manager.cpp
+msgid "The device has no features this computer can use."
+msgstr "Enheten har inga funktioner som den här datorn kan använda."
+
+#: clients/bluez/manager.cpp
+msgid "Bluetooth is turned off."
+msgstr "Bluetooth är avstängt."
+
+#: clients/bluez/manager.cpp
+msgid "Too many devices are connected. Disconnect one and try again."
+msgstr "För många enheter är anslutna. Koppla bort en och försök igen."
+
+#: clients/bluez/manager.cpp
+msgid "The device ended the connection."
+msgstr "Enheten avslutade anslutningen."
+
+#: clients/bluez/manager.cpp
+msgid "The connection was interrupted. Try again."
+msgstr "Anslutningen avbröts. Försök igen."
+
+#: clients/display/display_client.cpp
+msgid "The display operation timed out."
+msgstr "Tidsgränsen för skärmåtgärden överskreds."
+
+#: clients/display/display_client.cpp
+msgid "The display service restarted."
+msgstr "Skärmtjänsten startades om."
+
+#: clients/display/display_client.cpp
+msgid "Unexpected display state."
+msgstr "Oväntat skärmtillstånd."
+
+#: clients/display/output_model.cpp
+msgid "Built-in Display"
+msgstr "Inbyggd skärm"
+
+#. TRANSLATORS: a monitor and the port it is plugged into, such as "DELL
+#. U2720Q (DP-1)".
+#: clients/display/output_model.cpp
+#, python-brace-format
+msgid "{name} ({connector})"
+msgstr "{name} ({connector})"
+
+#. TRANSLATORS: a screen resolution in pixels, such as "1920 × 1080".
+#: clients/display/output_model.cpp
+#, python-brace-format
+msgid "{width} × {height}"
+msgstr "{width} × {height}"
+
+#. TRANSLATORS: a refresh rate, such as "60.00 Hz".
+#: clients/display/output_model.cpp
+#, python-brace-format
+msgid "{rate} Hz"
+msgstr "{rate} Hz"
+
+#. TRANSLATORS: the choice that shows other content on this display instead of
+#. mirroring another one.
+#: clients/display/output_model.cpp
+msgid "Extend"
+msgstr "Utöka"
+
+#: clients/display/screen.cpp
+msgid "The display service is unavailable."
+msgstr "Skärmtjänsten är inte tillgänglig."
+
+#: clients/display/screen.cpp
+msgid "Displays changed. The previous draft was discarded."
+msgstr "Skärmarna har ändrats. Det tidigare utkastet har kasserats."
+
+#: clients/networkmanager/handler.cpp
+msgid ""
+"The hotspot could not be started. The Wi-Fi adapter may not support it on "
+"this channel or with this password."
+msgstr ""
+"Det gick inte att starta surfzonen. Wi-Fi-adaptern kanske inte stöder den "
+"här kanalen eller det här lösenordet."
+
+#: clients/networkmanager/handler.cpp
+msgid "No Wi-Fi adapter can run a hotspot."
+msgstr "Ingen Wi-Fi-adapter kan skapa en surfzon."
+
+#: clients/networkmanager/handler.cpp
+msgid ""
+"No VPN plugin can read this file. Install the one for your VPN, for example "
+"network-manager-openvpn for OpenVPN."
+msgstr ""
+"Ingen VPN-insticksmodul kan läsa den här filen. Installera insticksmodulen "
+"för din VPN-tjänst, till exempel network-manager-openvpn för OpenVPN."
+
+#: clients/networkmanager/handler.cpp
+msgid "This file isn't a VPN configuration this system can read."
+msgstr "Den här filen är inte en VPN-konfiguration som systemet kan läsa."
+
+#: clients/networkmanager/handler.cpp
+msgid "nmcli, which reads VPN files, is not installed."
+msgstr "nmcli, som läser VPN-filer, är inte installerat."
+
+#: clients/networkmanager/handler.cpp
+msgid "The private key can't be read, so the file would be incomplete."
+msgstr ""
+"Den privata nyckeln kan inte läsas, så filen skulle vara ofullständig."
+
+#: clients/networkmanager/handler.cpp
+msgid "The file can't be written."
+msgstr "Filen kan inte skrivas."
+
+#: clients/networkmanager/handler.cpp
+msgid "nmcli, which writes VPN files, is not installed."
+msgstr "nmcli, som skriver VPN-filer, är inte installerat."
+
+#: clients/networkmanager/handler.cpp
+msgid "The VPN couldn't be written to a file."
+msgstr "Det gick inte att spara VPN-konfigurationen i en fil."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Automatic (DHCP)"
+msgstr "Automatisk (DHCP)"
+
+#: clients/networkmanager/ip_utils.cpp clients/networkmanager/vpn_schema.cpp
+msgid "Automatic"
+msgstr "Automatisk"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Manual"
+msgstr "Manuell"
+
+#: clients/networkmanager/ip_utils.cpp clients/networkmanager/vpn_schema.cpp
+msgid "Off"
+msgstr "Av"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "DHCP Only"
+msgstr "Endast DHCP"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Link-Local Only"
+msgstr "Endast lokal länk"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Shared to Other Computers"
+msgstr "Delas med andra datorer"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Left to the System"
+msgstr "Hanteras av systemet"
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{address} isn't an IPv4 address."
+msgstr "{address} är inte en IPv4-adress."
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{address} isn't an IPv6 address."
+msgstr "{address} är inte en IPv6-adress."
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{mask} isn't a subnet mask."
+msgstr "{mask} är inte en nätmask."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "The prefix length must be a number from 1 to 128."
+msgstr "Prefixlängden måste vara ett tal från 1 till 128."
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{address} isn't a router address."
+msgstr "{address} är inte en routeradress."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "IPv4 name servers need IPv4 set to automatic or manual."
+msgstr ""
+"IPv4-namnservrar kräver att IPv4 är inställt på automatisk eller manuell "
+"konfiguration."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "IPv6 name servers need IPv6 set to automatic or manual."
+msgstr ""
+"IPv6-namnservrar kräver att IPv6 är inställt på automatisk eller manuell "
+"konfiguration."
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{address} isn't a name server address."
+msgstr "{address} är inte en namnserveradress."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Fill in the address and subnet mask."
+msgstr "Ange adressen och nätmasken."
+
+#. TRANSLATORS: a network and the adapter it is on, such as "Home (wlan0)".
+#: clients/networkmanager/network_model.cpp
+#, python-brace-format
+msgid "{name} ({device})"
+msgstr "{name} ({device})"
+
+#: clients/networkmanager/network_model.cpp
+#, python-brace-format
+msgid "Install {package} to use this VPN."
+msgstr "Installera {package} för att använda denna VPN."
+
+#: clients/networkmanager/network_model.cpp
+msgid "Signing in to OpenConnect VPNs isn't supported yet."
+msgstr "Inloggning med OpenConnect-VPN stöds inte än."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Authentication methods"
+msgstr "Autentiseringsmetoder"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Encryption and compression"
+msgstr "Kryptering och komprimering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Point-to-point encryption"
+msgstr "Punkt-till-punkt-kryptering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Not required"
+msgstr "Krävs inte"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Any"
+msgstr "Valfri"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "128-bit"
+msgstr "128-bitars"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "40-bit"
+msgstr "40-bitars"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Stateful encryption"
+msgstr "Tillståndsbaserad kryptering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "BSD compression"
+msgstr "BSD-komprimering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Deflate compression"
+msgstr "DEFLATE-komprimering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TCP header compression"
+msgstr "TCP-headerkomprimering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Link"
+msgstr "Länk"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Send PPP echo packets"
+msgstr "Skicka PPP-ekopaket"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Default"
+msgstr "Standard"
+
+#: clients/networkmanager/vpn_schema.cpp
+#, python-brace-format
+msgid "DH group {number}"
+msgstr "DH-grupp {number}"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server"
+msgstr "Server"
+
+#. TRANSLATORS: keep "host[:port[:proto]]" as it is; it is the syntax the
+#. field takes.
+#: clients/networkmanager/vpn_schema.cpp
+msgid "host[:port[:proto]], several separated by commas"
+msgstr "värd[:port[:proto]], flera separerade med kommatecken"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Sign in with"
+msgstr "Logga in med"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User name and password"
+msgstr "Användarnamn och lösenord"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificates"
+msgstr "Certifikat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User name, password and certificates"
+msgstr "Användarnamn, lösenord och certifikat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Static key"
+msgstr "Statisk nyckel"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User name"
+msgstr "Användarnamn"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Password"
+msgstr "Lösenord"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "CA certificate"
+msgstr "CA-certifikat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User certificate"
+msgstr "Användarcertifikat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Private key"
+msgstr "Privat nyckel"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Private key password"
+msgstr "Lösenord för privat nyckel"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Key direction"
+msgstr "Nyckelriktning"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "None"
+msgstr "Ingen"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote IP address"
+msgstr "Fjärr-IP-adress"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local IP address"
+msgstr "Lokal IP-adress"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "General"
+msgstr "Allmänt"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Port"
+msgstr "Port"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Use TCP"
+msgstr "Använd TCP"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Device type"
+msgstr "Enhetstyp"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Device name"
+msgstr "Enhetens namn"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Tunnel MTU"
+msgstr "Tunnel-MTU"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "UDP fragment size"
+msgstr "UDP-fragmentstorlek"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Restrict TCP maximum segment size"
+msgstr "Begränsa maximal TCP-segmentstorlek"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Path MTU discovery"
+msgstr "Upptäckt av sökvägs-MTU"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Never"
+msgstr "Aldrig"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "When possible"
+msgstr "När det är möjligt"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Always"
+msgstr "Alltid"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Renegotiate every (seconds)"
+msgstr "Omförhandla var (sekunder)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Compression"
+msgstr "Komprimering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Allow compression"
+msgstr "Tillåt komprimering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Incoming only"
+msgstr "Endast inkommande"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Both ways"
+msgstr "I båda riktningarna"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "No"
+msgstr "Nej"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Pick servers at random"
+msgstr "Välj servrar slumpmässigt"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Randomise server host names"
+msgstr "Slumpa servernamn"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Allow pulled host names"
+msgstr "Tillåt att servern tillhandahåller värdnamn"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPv6 inside the tunnel"
+msgstr "IPv6 inne i tunneln"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Accept the server from any address"
+msgstr "Godta anslutning till servern från valfri adress"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Send client details to the server"
+msgstr "Skicka klientinformation till servern"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Ping every (seconds)"
+msgstr "Skicka ping var (sekunder)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Exit without a ping after (seconds)"
+msgstr "Avsluta om ping saknas efter (sekunder)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Restart without a ping after (seconds)"
+msgstr "Starta om om ping saknas efter (sekunder)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Connection timeout (seconds)"
+msgstr "Tidsgräns för anslutning (sekunder)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Maximum routes"
+msgstr "Maximalt antal rutter"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Security"
+msgstr "Säkerhet"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Cipher"
+msgstr "Chiffer"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Data ciphers"
+msgstr "Datakrypteringsalgoritmer"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Data cipher fallback"
+msgstr "Reservalgoritm för datakryptering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Disable cipher negotiation"
+msgstr "Inaktivera förhandling om krypteringsalgoritm"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "HMAC authentication"
+msgstr "HMAC-autentisering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Key size (bits)"
+msgstr "Nyckelstorlek (bitar)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Revocation list file"
+msgstr "Fil med spärrlista"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Revocation list directory"
+msgstr "Mapp med spärrlista"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server certificate name"
+msgstr "Servercertifikatets namn"
+
+#. TRANSLATORS: keep the "name:", "subject:" and "name-prefix:" prefixes as
+#. they are.
+#: clients/networkmanager/vpn_schema.cpp
+msgid "name:vpn.example.com, subject:… or name-prefix:…"
+msgstr "name:vpn.example.com, subject:… eller name-prefix:…"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server certificate usage"
+msgstr "Servercertifikatets användningsområde"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Not checked"
+msgstr "Ej kontrollerat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Client"
+msgstr "Klient"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Netscape certificate type"
+msgstr "Netscape-certifikattyp"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS authentication key"
+msgstr "TLS-autentiseringsnyckel"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS key direction"
+msgstr "TLS-nyckelriktning"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS encryption key"
+msgstr "TLS-krypteringsnyckel"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS encryption key (v2)"
+msgstr "TLS-krypteringsnyckel (v2)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Extra certificates"
+msgstr "Ytterligare certifikat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS cipher"
+msgstr "TLS-chiffer"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Minimum TLS version"
+msgstr "Minsta TLS-version"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Or the highest the server supports"
+msgstr "Eller den högsta version som servern stöder"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Maximum TLS version"
+msgstr "Maximal TLS-version"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy"
+msgstr "Proxy"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy server"
+msgstr "Proxyserver"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy port"
+msgstr "Proxyport"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Retry indefinitely"
+msgstr "Försök igen utan tidsbegränsning"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy user name"
+msgstr "Användarnamn för proxy"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy password"
+msgstr "Proxy-lösenord"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Group name"
+msgstr "Gruppnamn"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Group password"
+msgstr "Grupplösenord"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Hybrid authentication"
+msgstr "Hybridautentisering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Domain"
+msgstr "Domän"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Vendor"
+msgstr "Leverantör"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Application version"
+msgstr "Programversion"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Interface MTU"
+msgstr "Gränssnitts-MTU"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Weak encryption (single DES)"
+msgstr "Svag kryptering (enkel DES)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "No encryption"
+msgstr "Ingen kryptering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Weak authentication"
+msgstr "Svag autentisering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Weak encryption"
+msgstr "Svag kryptering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "NAT traversal"
+msgstr "NAT-traversering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "NAT-T when detected"
+msgstr "NAT-T när det upptäcks"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "NAT-T always"
+msgstr "Alltid NAT-T"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IKE DH group"
+msgstr "IKE-DH-grupp"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Perfect forward secrecy"
+msgstr "Perfekt framåtsekretess"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "As the server says"
+msgstr "Som servern säger"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local port"
+msgstr "Lokal port"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Dead peer detection (seconds, 0 is off)"
+msgstr "Avkänning av frånvarande motpart (sekunder, 0 stänger av)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "NT domain"
+msgstr "NT-domän"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPsec tunnel to the server"
+msgstr "IPsec-tunnel till servern"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server identity"
+msgstr "Serveridentitet"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine authentication"
+msgstr "Maskinautentisering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Pre-shared key"
+msgstr "Fördelad nyckel"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine CA certificate"
+msgstr "Maskinens CA-certifikat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine certificate"
+msgstr "Maskincertifikat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine private key"
+msgstr "Maskinens privata nyckel"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine key password"
+msgstr "Maskinnyckellösenord"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 1 algorithms"
+msgstr "Fas 1-algoritmer"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 2 algorithms"
+msgstr "Fas 2 algoritmer"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 1 lifetime (seconds)"
+msgstr "Fas 1 livslängd (sekunder)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 2 lifetime (seconds)"
+msgstr "Fas 2 livslängd (sekunder)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Force UDP encapsulation"
+msgstr "Forcera UDP-inkapsling"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IP compression"
+msgstr "IP-komprimering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Use IKEv2"
+msgstr "Använd IKEv2"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Disable perfect forward secrecy"
+msgstr "Inaktivera perfekt framåtsekretess"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Multilink MRRU"
+msgstr "Multilänk MRRU"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Use a random source port"
+msgstr "Använd en slumpmässig källport"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "PPP unit number"
+msgstr "PPP-enhetsnummer"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server CA certificate"
+msgstr "Server CA-certifikat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Revocation list"
+msgstr "Återkallelselista"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Ignore certificate warnings"
+msgstr "Ignorera certifikatvarningar"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS hostname extension"
+msgstr "TLS värdnamnstillägg"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Identity"
+msgstr "Identitet"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Verify the server name by"
+msgstr "Verifiera servernamnet genom att"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Nothing"
+msgstr "Ingenting"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Subject"
+msgstr "Ämne"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Name"
+msgstr "Namn"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Name suffix"
+msgstr "Namnsuffix"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Expected server name"
+msgstr "Förväntat servernamn"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Check key usage"
+msgstr "Kontrollera nyckelanvändningen"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User name and password (EAP)"
+msgstr "Användarnamn och lösenord (EAP)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate"
+msgstr "Certifikat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate (EAP-TLS)"
+msgstr "Certifikat (EAP-TLS)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate and private key"
+msgstr "Certifikat och privat nyckel"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate and SSH agent"
+msgstr "Certifikat och SSH-ombud"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Smart card"
+msgstr "Smartkort"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate from"
+msgstr "Intyg från"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "A file"
+msgstr "En fil"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "The SSH agent"
+msgstr "SSH-agenten"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "A smart card"
+msgstr "Ett smartkort"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Client identity"
+msgstr "Klientidentitet"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Options"
+msgstr "Alternativ"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server port"
+msgstr "Serverport"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Request an inner IP address"
+msgstr "Begär en intern IP-adress"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enforce UDP encapsulation"
+msgstr "Tvinga UDP-inkapsling"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Custom algorithm proposals"
+msgstr "Anpassade algoritmförslag"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IKE proposal"
+msgstr "IKE-förslag"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "ESP proposal"
+msgstr "ESP-förslag"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local traffic selectors"
+msgstr "Lokala trafikselektorer"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote traffic selectors"
+msgstr "Fjärrtrafikselektorer"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Group password and user name (IKEv1)"
+msgstr "Grupplösenord och användarnamn (IKEv1)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate (IKEv2)"
+msgstr "Certifikat (IKEv2)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate name"
+msgstr "Certifikatets namn"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 1 lifetime"
+msgstr "Livslängd för fas 1"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 2 lifetime"
+msgstr "Livslängd för fas 2"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Disable rekeying"
+msgstr "Inaktivera nyckelrotation"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Authenticate by"
+msgstr "Autentiseringsmetod"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "RSA signature"
+msgstr "RSA-signatur"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Networks"
+msgstr "Nätverk"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local subnet"
+msgstr "Lokalt undernät"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote subnet"
+msgstr "Fjärrundernät"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Allow narrowing"
+msgstr "Tillåt begränsning"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Mobility (MOBIKE)"
+msgstr "Mobilitet (MOBIKE)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Don't ask the server for an address"
+msgstr "Begär inte någon adress från servern."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IKE fragmentation"
+msgstr "IKE-fragmentering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Forced"
+msgstr "Tvingad"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPsec interface"
+msgstr "IPsec-gränssnitt"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Dead peer detection"
+msgstr "Avkänning av frånvarande motpart"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Delay (seconds)"
+msgstr "Fördröjning (sekunder)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Timeout (seconds)"
+msgstr "Timeout (sekunder)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Action"
+msgstr "Åtgärd"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Hold"
+msgstr "Vänta"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Clear"
+msgstr "Rensa"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Restart"
+msgstr "Starta om"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server certificate"
+msgstr "Servercertifikat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server CA"
+msgstr "Server-CA"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Send the certificate"
+msgstr "Skicka certifikatet"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "If asked"
+msgstr "Om du tillfrågas"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Accept certificates without the identity"
+msgstr "Acceptera certifikat utan identitet"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Trusted certificate fingerprint"
+msgstr "Fingeravtryck för betrott certifikat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Realm"
+msgstr "Autentiseringsområde"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Ask for a one-time password"
+msgstr "Be om ett engångslösenord"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Two-factor authentication"
+msgstr "Tvåfaktorsautentisering"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Key file"
+msgstr "Nyckelfil"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Netmask"
+msgstr "Nätmask"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPv6 addresses too"
+msgstr "IPv6-adresser också"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote IPv6 address"
+msgstr "Fjärr-IP-adress (IPv6)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local IPv6 address"
+msgstr "Lokal IP-adress (IPv6)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPv6 prefix"
+msgstr "IPv6-prefix"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote user name"
+msgstr "Användarnamn för fjärranslutning"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote device number"
+msgstr "Fjärrenhetsnummer"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TAP device"
+msgstr "TAP-enhet"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "No default route"
+msgstr "Ingen standardrutt"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Extra SSH options"
+msgstr "Extra SSH-alternativ"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Tunnel domain"
+msgstr "Tunneldomän"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Name server"
+msgstr "Namnserver"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Fragment size"
+msgstr "Fragmentstorlek"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Protocol"
+msgstr "Protokoll"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Cisco AnyConnect or openconnect"
+msgstr "Cisco AnyConnect eller OpenConnect"
+
+#. TRANSLATORS: keep "http://" and "socks://" as they are.
+#: clients/networkmanager/vpn_schema.cpp
+msgid "http://… or socks://…"
+msgstr "http://… eller socks://…"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User agent"
+msgstr "Användaragent"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Reported operating system"
+msgstr "Rapporterat operativsystem"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Linux 64-bit"
+msgstr "Linux 64-bitars"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Disable UDP (DTLS)"
+msgstr "Inaktivera UDP (DTLS)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Refuse invalid server certificates"
+msgstr "Avvisa ogiltiga servercertifikat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Private key passphrase from the file system ID"
+msgstr "Privatnyckelns lösenfras från filsystemets ID"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Trojan"
+msgstr "Trojan"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Run the server's compliance script"
+msgstr "Kör serverns efterlevnadsskript"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Wrapper script"
+msgstr "Omslagsskript"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Software token"
+msgstr "Programvarutoken"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Token"
+msgstr "Token"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "RSA SecurID from ~/.stokenrc"
+msgstr "RSA SecurID från ~/.stokenrc"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Token secret"
+msgstr "Tokenhemlighet"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the server."
+msgstr "Ange serveradressen."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the group name."
+msgstr "Ange gruppnamnet."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the remote IP address."
+msgstr "Ange fjärr-IP-adressen."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the local IP address."
+msgstr "Ange den lokala IP-adressen."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the netmask."
+msgstr "Ange nätmasken."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the tunnel domain."
+msgstr "Ange tunneldomänen."
+
+#: clients/networkmanager/vpn_schema.cpp
+#, python-brace-format
+msgid "Fill in “{field}”."
+msgstr "Fyll i \"{field}\"."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "This kind of VPN can't be set up by hand."
+msgstr "Den här typen av VPN kan inte konfigureras manuellt."
+
+#: clients/networkmanager/vpn_schema.cpp
+#, python-brace-format
+msgid "{field} must be a number from {minimum} to {maximum}."
+msgstr "{field} måste vara ett tal mellan {minimum} och {maximum}."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The network connection was interrupted."
+msgstr "Nätverksanslutningen avbröts."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service stopped unexpectedly."
+msgstr "VPN-tjänsten stoppades oväntat."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service returned invalid configuration."
+msgstr "VPN-tjänsten returnerade en ogiltig konfiguration."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The connection attempt timed out."
+msgstr "Tidsgränsen för anslutningsförsöket överskreds."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service did not start in time."
+msgstr "VPN-tjänsten startade inte inom tidsgränsen."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service failed to start."
+msgstr "VPN-tjänsten kunde inte starta."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "Sign-in failed. Check the user name and password."
+msgstr "Inloggningen misslyckades. Kontrollera användarnamnet och lösenordet."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service reported an error."
+msgstr "VPN-tjänsten rapporterade ett fel."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "DNS tunnel (iodine)"
+msgstr "DNS-tunnel (iodine)"
+
+#. TRANSLATORS: {key} is a WireGuard setting as written in the file, such as
+#. "PrivateKey".
+#: clients/networkmanager/vpn_utils.cpp
+#, python-brace-format
+msgid "Line {line} has an invalid {key}."
+msgstr "Rad {line} har en ogiltig {key}."
+
+#: clients/networkmanager/vpn_utils.cpp
+#, python-brace-format
+msgid "Line {line} isn't part of a WireGuard configuration."
+msgstr "Linje {line} är inte en del av en WireGuard-konfiguration."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The configuration has no private key."
+msgstr "Konfigurationen har ingen privat nyckel."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "A peer has no public key."
+msgstr "En motpart saknar offentlig nyckel."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "Enter the private key."
+msgstr "Ange den privata nyckeln."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The private key isn't a WireGuard key."
+msgstr "Den privata nyckeln är inte en WireGuard-nyckel."
+
+#: clients/networkmanager/vpn_utils.cpp
+#, python-brace-format
+msgid "{address} isn't an address with a prefix, like 10.0.0.2/24."
+msgstr ""
+"{address} är inte en adress med prefixlängd, till exempel 10.0.0.2/24."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "Enter the address."
+msgstr "Ange adressen."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The listen port must be a number up to 65535."
+msgstr "Lyssningsporten måste vara ett tal på högst 65 535."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The firewall mark must be a number."
+msgstr "Brandväggsmarkeringen måste vara ett tal."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The MTU must be a number."
+msgstr "MTU-värdet måste vara ett tal."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "Add the server as a peer."
+msgstr "Lägg till servern som motpart."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "A peer's public key isn't a WireGuard key."
+msgstr "Motpartens offentliga nyckel är inte en giltig WireGuard-nyckel."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "A peer's preshared key isn't a WireGuard key."
+msgstr "Motpartens fördelade nyckel är inte en giltig WireGuard-nyckel."
+
+#: clients/networkmanager/vpn_utils.cpp
+#, python-brace-format
+msgid "{address} isn't a network, like 10.0.0.0/24."
+msgstr "{address} är inte ett nätverk, som 10.0.0.0/24."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The keepalive must be a number of seconds up to 65535."
+msgstr "Keepalive-värdet måste vara ett tal på högst 65 535 sekunder."
+
+#. TRANSLATORS: a Wi-Fi network's security type.
+#: clients/networkmanager/wifi_utils.cpp
+msgid "Insecure"
+msgstr "Osäker"
+
+#: clients/networkmanager/wifi_utils.cpp
+msgid "Dynamic WEP"
+msgstr "Dynamisk WEP"
+
+#. TRANSLATORS: a Wi-Fi network's security type.
+#: clients/networkmanager/wifi_utils.cpp
+msgid "Unknown"
+msgstr "Okänd"
+
+#. TRANSLATORS: why a folder can't be listed, then the folder, such as
+#. "Permission denied: /root".
+#: files/directory_lister.cpp
+#, python-brace-format
+msgid "{error}: {path}"
+msgstr "{error}: {path}"
+
+#: files/file_watcher.cpp
+#, python-brace-format
+msgid "Cannot watch {paths}; polling for changes"
+msgstr "Det går inte att bevaka {paths}; söker i stället efter ändringar."
+
+#. TRANSLATORS: the file an operation failed on, then why, such as
+#. "/tmp/a.txt: Permission denied".
+#: files/task.cpp
+#, python-brace-format
+msgid "{path}: {error}"
+msgstr "{path}: {error}"
+
+#: files/trash.cpp
+msgid "The original location is not known"
+msgstr "Den ursprungliga platsen är inte känd"
+
+#: files/trash.cpp
+msgid "The original location is outside the volume it was deleted on"
+msgstr ""
+"Den ursprungliga platsen ligger utanför volymen som objektet togs bort från."
+
+#. TRANSLATORS: a disk without a label, named by its size, such as "16 GB
+#. Volume".
+#: files/volume_manager.cpp
+#, python-brace-format
+msgid "{size} Encrypted Volume"
+msgstr "{size} Krypterad volym"
+
+#: files/volume_manager.cpp
+#, python-brace-format
+msgid "{size} Volume"
+msgstr "{size} Volym"
+
+#: files/volume_manager.cpp
+msgid "The device is locked."
+msgstr "Enheten är låst."
+
+#: files/volume_manager.cpp
+msgid "The device does not support this operation."
+msgstr "Enheten stöder inte den här åtgärden."
+
+#: files/volume_manager.cpp
+msgid "A device operation is already in progress."
+msgstr "En enhetsåtgärd pågår redan."
+
+#: files/volume_manager.cpp
+msgid "The device is no longer available."
+msgstr "Enheten är inte längre tillgänglig."

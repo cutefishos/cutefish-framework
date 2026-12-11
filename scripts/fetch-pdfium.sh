@@ -34,13 +34,15 @@ fi
 # A file of a gitiles repository at a revision.
 fetch_file() {
   mkdir -p "$(dirname "$3")"
-  curl --fail --silent --show-error "$CHROMIUM_GIT/$1/+/$2/$4?format=TEXT" | base64 -d > "$3"
+  curl --fail --silent --show-error --retry 5 --retry-delay 10 \
+      "$CHROMIUM_GIT/$1/+/$2/$4?format=TEXT" | base64 -d > "$3"
 }
 
 # A folder of a gitiles repository at a revision.
 fetch_folder() {
   mkdir -p "$3"
-  curl --fail --silent --show-error "$CHROMIUM_GIT/$1/+archive/$2/$4.tar.gz" | tar xzf - -C "$3"
+  curl --fail --silent --show-error --retry 5 --retry-delay 10 \
+      "$CHROMIUM_GIT/$1/+archive/$2/$4.tar.gz" | tar xzf - -C "$3"
 }
 
 deps=pdfium-deps

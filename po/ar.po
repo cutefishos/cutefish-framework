@@ -1,0 +1,1477 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: cutefish-framework\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos/cutefish-framework/issues\n"
+"POT-Creation-Date: 2026-10-19 23:15+0800\n"
+"PO-Revision-Date: 2026-12-06 18:15+0200\n"
+"Last-Translator: Ayman Salem <slayerbuggy9@gmail.com>\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#: clients/accounts/accounts_manager.cpp
+msgid "The accounts service cannot be reached"
+msgstr "تعذر الوصول إلى خدمة الحسابات"
+
+#: clients/accounts/accounts_manager.cpp
+msgid "Created user was removed"
+msgstr "تمت إزالة المستخدم الذي تم إنشاؤه"
+
+#. TRANSLATORS: a sound setting that failed, then why, such as "Set device volume: Permission denied".
+#: clients/audio/backend.cpp
+#, python-brace-format
+msgid "{operation}: {error}"
+msgstr "{operation}: {error}"
+
+#: clients/audio/backend.cpp
+msgid "Set device volume"
+msgstr "تعيين مستوى صوت الجهاز"
+
+#: clients/audio/backend.cpp
+msgid "Set audio properties"
+msgstr "تعيين خصائص الصوت"
+
+#: clients/audio/backend.cpp
+msgid "Set default device"
+msgstr "تعيين الجهاز الافتراضي"
+
+#: clients/audio/backend.cpp
+msgid "Set device profile"
+msgstr "تعيين ملف تعريف الجهاز"
+
+#: clients/audio/backend.cpp
+msgid "Set device route"
+msgstr "تعيين مسار الجهاز"
+
+#: clients/audio/backend.cpp
+msgid "Move audio stream"
+msgstr "نقل دفق الصوت"
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Cannot unblock Bluetooth: {error}"
+msgstr "تعذر إلغاء حظر البلوتوث: {error}"
+
+#: clients/bluez/manager.cpp
+msgid "The device didn't finish pairing in time. Try again."
+msgstr "لم يُنهِ الجهاز الاقتران في الوقت المحدد. حاول مرة أخرى."
+
+#: clients/bluez/manager.cpp
+msgid "The system D-Bus connection is unavailable."
+msgstr "اتصال D-Bus للنظام غير متوفر."
+
+#: clients/bluez/manager.cpp
+msgid "Bluetooth is blocked by a hardware switch."
+msgstr "البلوتوث محظور بواسطة مفتاح مادي."
+
+#: clients/bluez/manager.cpp
+msgid "The Bluetooth service is unavailable."
+msgstr "خدمة البلوتوث غير متوفرة."
+
+#: clients/bluez/manager.cpp
+msgid "Bluetooth couldn't complete the request."
+msgstr "تعذر على البلوتوث إكمال الطلب."
+
+#: clients/bluez/manager.cpp
+msgid "This device is no longer available."
+msgstr "لم يعد هذا الجهاز متوفرًا."
+
+#: clients/bluez/manager.cpp
+msgid "The device is busy. Try again in a moment."
+msgstr "الجهاز مشغول. حاول مرة أخرى بعد لحظة."
+
+#: clients/bluez/manager.cpp
+msgid "Bluetooth isn't ready yet. Try again in a moment."
+msgstr "البلوتوث ليس جاهزًا بعد. حاول مرة أخرى بعد لحظة."
+
+#: clients/bluez/manager.cpp
+msgid "This device has no media player."
+msgstr "لا يحتوي هذا الجهاز على مشغّل وسائط."
+
+#: clients/bluez/manager.cpp
+msgid "Cannot export the Bluetooth pairing agent: no system bus."
+msgstr "تعذر تصدير وكيل اقتران البلوتوث: لا يوجد ناقل نظام."
+
+#: clients/bluez/manager.cpp
+msgid "Cannot export the Bluetooth pairing agent."
+msgstr "تعذر تصدير وكيل اقتران البلوتوث."
+
+#: clients/bluez/manager.cpp
+msgid "Enter a PIN containing 1–16 bytes."
+msgstr "أدخل رمز PIN مكوّنًا من 1 إلى 16 بايت."
+
+#: clients/bluez/manager.cpp
+msgid "Enter a passkey containing 1–6 digits."
+msgstr "أدخل مفتاح مرور مكوّنًا من 1 إلى 6 أرقام."
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Couldn't connect to {device}"
+msgstr "تعذر الاتصال بـ {device}"
+
+#: clients/bluez/manager.cpp
+msgid "Couldn't connect to the device"
+msgstr "تعذر الاتصال بالجهاز"
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Couldn't disconnect {device}"
+msgstr "تعذر قطع الاتصال بـ {device}"
+
+#: clients/bluez/manager.cpp
+msgid "Couldn't disconnect the device"
+msgstr "تعذر قطع الاتصال بالجهاز"
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Couldn't pair with {device}"
+msgstr "تعذر الاقتران مع {device}"
+
+#: clients/bluez/manager.cpp
+msgid "Couldn't pair with the device"
+msgstr "تعذر الاقتران مع الجهاز"
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Couldn't forget {device}"
+msgstr "تعذر نسيان {device}"
+
+#: clients/bluez/manager.cpp
+msgid "Couldn't forget the device"
+msgstr "تعذر نسيان الجهاز"
+
+#: clients/bluez/manager.cpp
+msgid "Try again. If it keeps failing, turn the device off and on again."
+msgstr "حاول مرة أخرى. إذا استمر الفشل، فأوقف تشغيل الجهاز ثم أعد تشغيله."
+
+#: clients/bluez/manager.cpp
+msgid "The device didn't respond in time. Make sure it is turned on and nearby."
+msgstr "لم يستجب الجهاز في الوقت المحدد. تأكد من أنه قيد التشغيل وبالقرب منك."
+
+#: clients/bluez/manager.cpp
+msgid "The device didn't respond. Make sure it is turned on, nearby, and not connected to another device."
+msgstr "لم يستجب الجهاز. تأكد من أنه قيد التشغيل، وبالقرب منك، وغير متصل بجهاز آخر."
+
+#: clients/bluez/manager.cpp
+msgid "The device no longer recognizes this computer. Forget the device and pair it again."
+msgstr "لم يعد الجهاز يتعرف على هذا الحاسوب. انسَ الجهاز وأعد إقرانه."
+
+#: clients/bluez/manager.cpp
+msgid "Pairing failed. Make sure the code matches on both devices and try again."
+msgstr "فشل الاقتران. تأكد من تطابق الرمز على كلا الجهازين وحاول مرة أخرى."
+
+#: clients/bluez/manager.cpp
+msgid "The device declined the request."
+msgstr "رفض الجهاز الطلب."
+
+#: clients/bluez/manager.cpp
+msgid "The device refused the connection."
+msgstr "رفض الجهاز الاتصال."
+
+#: clients/bluez/manager.cpp
+msgid "The device has no features this computer can use."
+msgstr "لا يحتوي الجهاز على ميزات يمكن لهذا الحاسوب استخدامها."
+
+#: clients/bluez/manager.cpp
+msgid "Bluetooth is turned off."
+msgstr "تم إيقاف تشغيل البلوتوث."
+
+#: clients/bluez/manager.cpp
+msgid "Too many devices are connected. Disconnect one and try again."
+msgstr "عدد كبير جدًا من الأجهزة متصل. افصل أحدها وحاول مرة أخرى."
+
+#: clients/bluez/manager.cpp
+msgid "The device ended the connection."
+msgstr "أنهى الجهاز الاتصال."
+
+#: clients/bluez/manager.cpp
+msgid "The connection was interrupted. Try again."
+msgstr "انقطع الاتصال. حاول مرة أخرى."
+
+#: clients/display/display_client.cpp
+msgid "The display operation timed out."
+msgstr "انتهت مهلة عملية العرض."
+
+#: clients/display/display_client.cpp
+msgid "The display service restarted."
+msgstr "أُعيد تشغيل خدمة العرض."
+
+#: clients/display/display_client.cpp
+msgid "Unexpected display state."
+msgstr "حالة عرض غير متوقعة."
+
+#: clients/display/output_model.cpp
+msgid "Built-in Display"
+msgstr "الشاشة المدمجة"
+
+#. TRANSLATORS: a monitor and the port it is plugged into, such as "DELL U2720Q (DP-1)".
+#: clients/display/output_model.cpp
+#, python-brace-format
+msgid "{name} ({connector})"
+msgstr "{name} ({connector})"
+
+#. TRANSLATORS: a screen resolution in pixels, such as "1920 × 1080".
+#: clients/display/output_model.cpp
+#, python-brace-format
+msgid "{width} × {height}"
+msgstr "{width} × {height}"
+
+#. TRANSLATORS: a refresh rate, such as "60.00 Hz".
+#: clients/display/output_model.cpp
+#, python-brace-format
+msgid "{rate} Hz"
+msgstr "{rate} هرتز"
+
+#. TRANSLATORS: the choice that shows other content on this display instead of mirroring another one.
+#: clients/display/output_model.cpp
+msgid "Extend"
+msgstr "توسيع"
+
+#: clients/display/screen.cpp
+msgid "The display service is unavailable."
+msgstr "خدمة العرض غير متوفرة."
+
+#: clients/display/screen.cpp
+msgid "Displays changed. The previous draft was discarded."
+msgstr "تغيرت الشاشات. تم تجاهل المسودة السابقة."
+
+#: clients/networkmanager/handler.cpp
+msgid "The hotspot could not be started. The Wi-Fi adapter may not support it on this channel or with this password."
+msgstr "تعذر بدء نقطة الاتصال. قد لا يدعمها محوّل Wi-Fi على هذه القناة أو بكلمة السر هذه."
+
+#: clients/networkmanager/handler.cpp
+msgid "No Wi-Fi adapter can run a hotspot."
+msgstr "لا يوجد محوّل Wi-Fi يمكنه تشغيل نقطة اتصال."
+
+#: clients/networkmanager/handler.cpp
+msgid "No VPN plugin can read this file. Install the one for your VPN, for example network-manager-openvpn for OpenVPN."
+msgstr "لا يمكن لأي إضافة VPN قراءة هذا الملف. ثبّت الإضافة الخاصة بشبكة VPN لديك، مثل network-manager-openvpn لـ OpenVPN."
+
+#: clients/networkmanager/handler.cpp
+msgid "This file isn't a VPN configuration this system can read."
+msgstr "هذا الملف ليس إعدادات VPN يمكن لهذا النظام قراءتها."
+
+#: clients/networkmanager/handler.cpp
+msgid "nmcli, which reads VPN files, is not installed."
+msgstr "أداة nmcli، التي تقرأ ملفات VPN، غير مثبّتة."
+
+#: clients/networkmanager/handler.cpp
+msgid "The private key can't be read, so the file would be incomplete."
+msgstr "تعذرت قراءة المفتاح الخاص، لذا سيكون الملف غير مكتمل."
+
+#: clients/networkmanager/handler.cpp
+msgid "The file can't be written."
+msgstr "تعذرت كتابة الملف."
+
+#: clients/networkmanager/handler.cpp
+msgid "nmcli, which writes VPN files, is not installed."
+msgstr "أداة nmcli، التي تكتب ملفات VPN، غير مثبّتة."
+
+#: clients/networkmanager/handler.cpp
+msgid "The VPN couldn't be written to a file."
+msgstr "تعذرت كتابة إعدادات VPN إلى ملف."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Automatic (DHCP)"
+msgstr "تلقائي (DHCP)"
+
+#: clients/networkmanager/ip_utils.cpp clients/networkmanager/vpn_schema.cpp
+msgid "Automatic"
+msgstr "تلقائي"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Manual"
+msgstr "يدوي"
+
+#: clients/networkmanager/ip_utils.cpp clients/networkmanager/vpn_schema.cpp
+msgid "Off"
+msgstr "إيقاف"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "DHCP Only"
+msgstr "DHCP فقط"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Link-Local Only"
+msgstr "محلي للوصلة فقط"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Shared to Other Computers"
+msgstr "مشارك مع حواسيب أخرى"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Left to the System"
+msgstr "متروك للنظام"
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{address} isn't an IPv4 address."
+msgstr "{address} ليس عنوان IPv4."
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{address} isn't an IPv6 address."
+msgstr "{address} ليس عنوان IPv6."
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{mask} isn't a subnet mask."
+msgstr "{mask} ليس قناع شبكة فرعية."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "The prefix length must be a number from 1 to 128."
+msgstr "يجب أن يكون طول البادئة رقمًا من 1 إلى 128."
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{address} isn't a router address."
+msgstr "{address} ليس عنوان موجّه."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "IPv4 name servers need IPv4 set to automatic or manual."
+msgstr "تتطلب خوادم أسماء IPv4 ضبط IPv4 على تلقائي أو يدوي."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "IPv6 name servers need IPv6 set to automatic or manual."
+msgstr "تتطلب خوادم أسماء IPv6 ضبط IPv6 على تلقائي أو يدوي."
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{address} isn't a name server address."
+msgstr "{address} ليس عنوان خادم أسماء."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Fill in the address and subnet mask."
+msgstr "املأ العنوان وقناع الشبكة الفرعية."
+
+#. TRANSLATORS: a network and the adapter it is on, such as "Home (wlan0)".
+#: clients/networkmanager/network_model.cpp
+#, python-brace-format
+msgid "{name} ({device})"
+msgstr "{name} ({device})"
+
+#: clients/networkmanager/network_model.cpp
+#, python-brace-format
+msgid "Install {package} to use this VPN."
+msgstr "ثبّت {package} لاستخدام شبكة VPN هذه."
+
+#: clients/networkmanager/network_model.cpp
+msgid "Signing in to OpenConnect VPNs isn't supported yet."
+msgstr "تسجيل الدخول إلى شبكات OpenConnect VPN غير مدعوم بعد."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Authentication methods"
+msgstr "طرق المصادقة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Encryption and compression"
+msgstr "التشفير والضغط"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Point-to-point encryption"
+msgstr "تشفير نقطة لنقطة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Not required"
+msgstr "غير مطلوب"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Any"
+msgstr "أي"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "128-bit"
+msgstr "128 بت"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "40-bit"
+msgstr "40 بت"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Stateful encryption"
+msgstr "تشفير ذو حالة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "BSD compression"
+msgstr "ضغط BSD"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Deflate compression"
+msgstr "ضغط Deflate"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TCP header compression"
+msgstr "ضغط ترويسة TCP"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Link"
+msgstr "الوصلة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Send PPP echo packets"
+msgstr "إرسال حزم صدى PPP"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Default"
+msgstr "افتراضي"
+
+#: clients/networkmanager/vpn_schema.cpp
+#, python-brace-format
+msgid "DH group {number}"
+msgstr "مجموعة DH {number}"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server"
+msgstr "الخادم"
+
+#. TRANSLATORS: keep "host[:port[:proto]]" as it is; it is the syntax the field takes.
+#: clients/networkmanager/vpn_schema.cpp
+msgid "host[:port[:proto]], several separated by commas"
+msgstr "host[:port[:proto]]، عدّة قيم مفصولة بفواصل"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Sign in with"
+msgstr "تسجيل الدخول باستخدام"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User name and password"
+msgstr "اسم المستخدم وكلمة السر"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificates"
+msgstr "الشهادات"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User name, password and certificates"
+msgstr "اسم المستخدم وكلمة السر والشهادات"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Static key"
+msgstr "مفتاح ثابت"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User name"
+msgstr "اسم المستخدم"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Password"
+msgstr "كلمة السر"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "CA certificate"
+msgstr "شهادة المرجع المصدّق (CA)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User certificate"
+msgstr "شهادة المستخدم"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Private key"
+msgstr "المفتاح الخاص"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Private key password"
+msgstr "كلمة سر المفتاح الخاص"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Key direction"
+msgstr "اتجاه المفتاح"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "None"
+msgstr "بلا"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote IP address"
+msgstr "عنوان IP البعيد"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local IP address"
+msgstr "عنوان IP المحلي"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "General"
+msgstr "عام"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Port"
+msgstr "المنفذ"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Use TCP"
+msgstr "استخدام TCP"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Device type"
+msgstr "نوع الجهاز"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Device name"
+msgstr "اسم الجهاز"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Tunnel MTU"
+msgstr "حجم MTU للنفق"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "UDP fragment size"
+msgstr "حجم تجزئة UDP"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Restrict TCP maximum segment size"
+msgstr "تقييد الحد الأقصى لحجم مقطع TCP"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Path MTU discovery"
+msgstr "اكتشاف MTU للمسار"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Never"
+msgstr "أبدًا"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "When possible"
+msgstr "عند الإمكان"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Always"
+msgstr "دائمًا"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Renegotiate every (seconds)"
+msgstr "إعادة التفاوض كل (بالثواني)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Compression"
+msgstr "الضغط"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Allow compression"
+msgstr "السماح بالضغط"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Incoming only"
+msgstr "الوارد فقط"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Both ways"
+msgstr "في الاتجاهين"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "No"
+msgstr "لا"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Pick servers at random"
+msgstr "اختيار الخوادم عشوائيًا"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Randomise server host names"
+msgstr "جعل أسماء مضيفي الخوادم عشوائية"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Allow pulled host names"
+msgstr "السماح بأسماء المضيفين المجلوبة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPv6 inside the tunnel"
+msgstr "IPv6 داخل النفق"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Accept the server from any address"
+msgstr "قبول الخادم من أي عنوان"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Send client details to the server"
+msgstr "إرسال تفاصيل العميل إلى الخادم"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Ping every (seconds)"
+msgstr "إرسال ping كل (بالثواني)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Exit without a ping after (seconds)"
+msgstr "الخروج دون ping بعد (بالثواني)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Restart without a ping after (seconds)"
+msgstr "إعادة التشغيل دون ping بعد (بالثواني)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Connection timeout (seconds)"
+msgstr "مهلة الاتصال (بالثواني)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Maximum routes"
+msgstr "الحد الأقصى للمسارات"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Security"
+msgstr "الأمان"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Cipher"
+msgstr "خوارزمية التشفير"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Data ciphers"
+msgstr "خوارزميات تشفير البيانات"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Data cipher fallback"
+msgstr "خوارزمية التشفير الاحتياطية للبيانات"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Disable cipher negotiation"
+msgstr "تعطيل التفاوض على التشفير"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "HMAC authentication"
+msgstr "مصادقة HMAC"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Key size (bits)"
+msgstr "حجم المفتاح (بالبت)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Revocation list file"
+msgstr "ملف قائمة الإبطال"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Revocation list directory"
+msgstr "مجلد قائمة الإبطال"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server certificate name"
+msgstr "اسم شهادة الخادم"
+
+#. TRANSLATORS: keep the "name:", "subject:" and "name-prefix:" prefixes as they are.
+#: clients/networkmanager/vpn_schema.cpp
+msgid "name:vpn.example.com, subject:… or name-prefix:…"
+msgstr "name:vpn.example.com، أو subject:… أو name-prefix:…"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server certificate usage"
+msgstr "استخدام شهادة الخادم"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Not checked"
+msgstr "غير مفحوص"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Client"
+msgstr "عميل"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Netscape certificate type"
+msgstr "نوع شهادة Netscape"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS authentication key"
+msgstr "مفتاح مصادقة TLS"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS key direction"
+msgstr "اتجاه مفتاح TLS"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS encryption key"
+msgstr "مفتاح تشفير TLS"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS encryption key (v2)"
+msgstr "مفتاح تشفير TLS (v2)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Extra certificates"
+msgstr "شهادات إضافية"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS cipher"
+msgstr "خوارزمية تشفير TLS"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Minimum TLS version"
+msgstr "أدنى إصدار TLS"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Or the highest the server supports"
+msgstr "أو أعلى إصدار يدعمه الخادم"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Maximum TLS version"
+msgstr "أقصى إصدار TLS"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy"
+msgstr "الوكيل"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy server"
+msgstr "خادم الوكيل"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy port"
+msgstr "منفذ الوكيل"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Retry indefinitely"
+msgstr "إعادة المحاولة إلى ما لا نهاية"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy user name"
+msgstr "اسم مستخدم الوكيل"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy password"
+msgstr "كلمة سر الوكيل"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Group name"
+msgstr "اسم المجموعة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Group password"
+msgstr "كلمة سر المجموعة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Hybrid authentication"
+msgstr "المصادقة الهجينة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Domain"
+msgstr "النطاق"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Vendor"
+msgstr "المورّد"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Application version"
+msgstr "إصدار التطبيق"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Interface MTU"
+msgstr "MTU للواجهة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Weak encryption (single DES)"
+msgstr "تشفير ضعيف (DES أحادي)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "No encryption"
+msgstr "بدون تشفير"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Weak authentication"
+msgstr "مصادقة ضعيفة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Weak encryption"
+msgstr "تشفير ضعيف"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "NAT traversal"
+msgstr "اجتياز NAT"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "NAT-T when detected"
+msgstr "NAT-T عند الاكتشاف"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "NAT-T always"
+msgstr "NAT-T دائمًا"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IKE DH group"
+msgstr "مجموعة DH لـ IKE"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Perfect forward secrecy"
+msgstr "السرية الأمامية التامة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "As the server says"
+msgstr "كما يحدد الخادم"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local port"
+msgstr "المنفذ المحلي"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Dead peer detection (seconds, 0 is off)"
+msgstr "كشف النظير الميت (بالثواني، 0 للإيقاف)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "NT domain"
+msgstr "نطاق NT"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPsec tunnel to the server"
+msgstr "نفق IPsec إلى الخادم"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server identity"
+msgstr "هوية الخادم"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine authentication"
+msgstr "مصادقة الجهاز"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Pre-shared key"
+msgstr "مفتاح مشترك مسبقًا"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine CA certificate"
+msgstr "شهادة CA للجهاز"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine certificate"
+msgstr "شهادة الجهاز"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine private key"
+msgstr "المفتاح الخاص للجهاز"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine key password"
+msgstr "كلمة سر مفتاح الجهاز"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 1 algorithms"
+msgstr "خوارزميات المرحلة 1"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 2 algorithms"
+msgstr "خوارزميات المرحلة 2"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 1 lifetime (seconds)"
+msgstr "مدة صلاحية المرحلة 1 (بالثواني)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 2 lifetime (seconds)"
+msgstr "مدة صلاحية المرحلة 2 (بالثواني)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Force UDP encapsulation"
+msgstr "فرض تغليف UDP"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IP compression"
+msgstr "ضغط IP"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Use IKEv2"
+msgstr "استخدام IKEv2"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Disable perfect forward secrecy"
+msgstr "تعطيل السرية الأمامية التامة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Multilink MRRU"
+msgstr "MRRU متعدد الوصلات"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Use a random source port"
+msgstr "استخدام منفذ مصدر عشوائي"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "PPP unit number"
+msgstr "رقم وحدة PPP"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server CA certificate"
+msgstr "شهادة CA للخادم"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Revocation list"
+msgstr "قائمة الإبطال"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Ignore certificate warnings"
+msgstr "تجاهل تحذيرات الشهادات"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS hostname extension"
+msgstr "امتداد اسم المضيف لـ TLS"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Identity"
+msgstr "الهوية"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Verify the server name by"
+msgstr "التحقق من اسم الخادم بواسطة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Nothing"
+msgstr "لا شيء"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Subject"
+msgstr "الموضوع"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Name"
+msgstr "الاسم"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Name suffix"
+msgstr "لاحقة الاسم"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Expected server name"
+msgstr "اسم الخادم المتوقع"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Check key usage"
+msgstr "التحقق من استخدام المفتاح"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User name and password (EAP)"
+msgstr "اسم المستخدم وكلمة السر (EAP)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate"
+msgstr "شهادة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate (EAP-TLS)"
+msgstr "شهادة (EAP-TLS)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate and private key"
+msgstr "شهادة ومفتاح خاص"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate and SSH agent"
+msgstr "شهادة ووكيل SSH"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Smart card"
+msgstr "بطاقة ذكية"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate from"
+msgstr "الشهادة من"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "A file"
+msgstr "ملف"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "The SSH agent"
+msgstr "وكيل SSH"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "A smart card"
+msgstr "بطاقة ذكية"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Client identity"
+msgstr "هوية العميل"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Options"
+msgstr "الخيارات"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server port"
+msgstr "منفذ الخادم"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Request an inner IP address"
+msgstr "طلب عنوان IP داخلي"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enforce UDP encapsulation"
+msgstr "فرض تغليف UDP"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Custom algorithm proposals"
+msgstr "مقترحات خوارزميات مخصصة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IKE proposal"
+msgstr "مقترح IKE"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "ESP proposal"
+msgstr "مقترح ESP"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local traffic selectors"
+msgstr "محددات حركة المرور المحلية"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote traffic selectors"
+msgstr "محددات حركة المرور البعيدة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Group password and user name (IKEv1)"
+msgstr "كلمة سر المجموعة واسم المستخدم (IKEv1)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate (IKEv2)"
+msgstr "شهادة (IKEv2)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate name"
+msgstr "اسم الشهادة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 1 lifetime"
+msgstr "مدة صلاحية المرحلة 1"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 2 lifetime"
+msgstr "مدة صلاحية المرحلة 2"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Disable rekeying"
+msgstr "تعطيل تجديد المفاتيح"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Authenticate by"
+msgstr "المصادقة بواسطة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "RSA signature"
+msgstr "توقيع RSA"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Networks"
+msgstr "الشبكات"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local subnet"
+msgstr "الشبكة الفرعية المحلية"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote subnet"
+msgstr "الشبكة الفرعية البعيدة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Allow narrowing"
+msgstr "السماح بالتضييق"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Mobility (MOBIKE)"
+msgstr "التنقل (MOBIKE)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Don't ask the server for an address"
+msgstr "عدم مطالبة الخادم بعنوان"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IKE fragmentation"
+msgstr "تجزئة IKE"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Forced"
+msgstr "إجباري"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPsec interface"
+msgstr "واجهة IPsec"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Dead peer detection"
+msgstr "كشف النظير الميت"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Delay (seconds)"
+msgstr "التأخير (بالثواني)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Timeout (seconds)"
+msgstr "المهلة (بالثواني)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Action"
+msgstr "الإجراء"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Hold"
+msgstr "تعليق"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Clear"
+msgstr "مسح"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Restart"
+msgstr "إعادة تشغيل"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server certificate"
+msgstr "شهادة الخادم"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server CA"
+msgstr "مرجع CA للخادم"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Send the certificate"
+msgstr "إرسال الشهادة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "If asked"
+msgstr "عند الطلب"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Accept certificates without the identity"
+msgstr "قبول الشهادات بدون الهوية"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Trusted certificate fingerprint"
+msgstr "بصمة الشهادة الموثوقة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Realm"
+msgstr "المجال"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Ask for a one-time password"
+msgstr "طلب كلمة سر لمرة واحدة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Two-factor authentication"
+msgstr "المصادقة الثنائية"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Key file"
+msgstr "ملف المفتاح"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Netmask"
+msgstr "قناع الشبكة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPv6 addresses too"
+msgstr "عناوين IPv6 أيضًا"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote IPv6 address"
+msgstr "عنوان IPv6 البعيد"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local IPv6 address"
+msgstr "عنوان IPv6 المحلي"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPv6 prefix"
+msgstr "بادئة IPv6"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote user name"
+msgstr "اسم المستخدم البعيد"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote device number"
+msgstr "رقم الجهاز البعيد"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TAP device"
+msgstr "جهاز TAP"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "No default route"
+msgstr "بدون مسار افتراضي"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Extra SSH options"
+msgstr "خيارات SSH إضافية"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Tunnel domain"
+msgstr "نطاق النفق"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Name server"
+msgstr "خادم الأسماء"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Fragment size"
+msgstr "حجم الجزء"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Protocol"
+msgstr "البروتوكول"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Cisco AnyConnect or openconnect"
+msgstr "Cisco AnyConnect أو openconnect"
+
+#. TRANSLATORS: keep "http://" and "socks://" as they are.
+#: clients/networkmanager/vpn_schema.cpp
+msgid "http://… or socks://…"
+msgstr "http://… أو socks://…"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User agent"
+msgstr "وكيل المستخدم"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Reported operating system"
+msgstr "نظام التشغيل المُبلَغ عنه"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Linux 64-bit"
+msgstr "Linux 64 بت"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Disable UDP (DTLS)"
+msgstr "تعطيل UDP (DTLS)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Refuse invalid server certificates"
+msgstr "رفض شهادات الخادم غير الصالحة"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Private key passphrase from the file system ID"
+msgstr "عبارة مرور المفتاح الخاص من معرّف نظام الملفات"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Trojan"
+msgstr "Trojan"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Run the server's compliance script"
+msgstr "تشغيل البرنامج النصي للتوافق الخاص بالخادم"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Wrapper script"
+msgstr "برنامج نصي مغلِّف"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Software token"
+msgstr "رمز برمجي"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Token"
+msgstr "الرمز"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "RSA SecurID from ~/.stokenrc"
+msgstr "RSA SecurID من ~/.stokenrc"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Token secret"
+msgstr "سر الرمز"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the server."
+msgstr "أدخل الخادم."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the group name."
+msgstr "أدخل اسم المجموعة."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the remote IP address."
+msgstr "أدخل عنوان IP البعيد."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the local IP address."
+msgstr "أدخل عنوان IP المحلي."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the netmask."
+msgstr "أدخل قناع الشبكة."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the tunnel domain."
+msgstr "أدخل نطاق النفق."
+
+#: clients/networkmanager/vpn_schema.cpp
+#, python-brace-format
+msgid "Fill in “{field}”."
+msgstr "املأ \"{field}\"."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "This kind of VPN can't be set up by hand."
+msgstr "لا يمكن إعداد هذا النوع من VPN يدويًا."
+
+#: clients/networkmanager/vpn_schema.cpp
+#, python-brace-format
+msgid "{field} must be a number from {minimum} to {maximum}."
+msgstr "يجب أن يكون {field} رقمًا من {minimum} إلى {maximum}."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The network connection was interrupted."
+msgstr "انقطع اتصال الشبكة."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service stopped unexpectedly."
+msgstr "توقفت خدمة VPN بشكل غير متوقع."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service returned invalid configuration."
+msgstr "أرجعت خدمة VPN تكوينًا غير صالح."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The connection attempt timed out."
+msgstr "انتهت مهلة محاولة الاتصال."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service did not start in time."
+msgstr "لم تبدأ خدمة VPN في الوقت المحدد."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service failed to start."
+msgstr "فشل بدء تشغيل خدمة VPN."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "Sign-in failed. Check the user name and password."
+msgstr "فشل تسجيل الدخول. تحقق من اسم المستخدم وكلمة السر."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service reported an error."
+msgstr "أبلغت خدمة VPN عن خطأ."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "DNS tunnel (iodine)"
+msgstr "نفق DNS (iodine)"
+
+#. TRANSLATORS: {key} is a WireGuard setting as written in the file, such as "PrivateKey".
+#: clients/networkmanager/vpn_utils.cpp
+#, python-brace-format
+msgid "Line {line} has an invalid {key}."
+msgstr "يحتوي السطر {line} على {key} غير صالح."
+
+#: clients/networkmanager/vpn_utils.cpp
+#, python-brace-format
+msgid "Line {line} isn't part of a WireGuard configuration."
+msgstr "السطر {line} ليس جزءًا من تكوين WireGuard."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The configuration has no private key."
+msgstr "لا يحتوي التكوين على مفتاح خاص."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "A peer has no public key."
+msgstr "أحد النظراء ليس لديه مفتاح عام."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "Enter the private key."
+msgstr "أدخل المفتاح الخاص."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The private key isn't a WireGuard key."
+msgstr "المفتاح الخاص ليس مفتاح WireGuard."
+
+#: clients/networkmanager/vpn_utils.cpp
+#, python-brace-format
+msgid "{address} isn't an address with a prefix, like 10.0.0.2/24."
+msgstr "{address} ليس عنوانًا ببادئة، مثل 10.0.0.2/24."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "Enter the address."
+msgstr "أدخل العنوان."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The listen port must be a number up to 65535."
+msgstr "يجب أن يكون منفذ الاستماع رقمًا حتى 65535."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The firewall mark must be a number."
+msgstr "يجب أن تكون علامة جدار الحماية رقمًا."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The MTU must be a number."
+msgstr "يجب أن يكون MTU رقمًا."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "Add the server as a peer."
+msgstr "أضف الخادم كنظير."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "A peer's public key isn't a WireGuard key."
+msgstr "المفتاح العام لأحد النظراء ليس مفتاح WireGuard."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "A peer's preshared key isn't a WireGuard key."
+msgstr "المفتاح المشترك مسبقًا لأحد النظراء ليس مفتاح WireGuard."
+
+#: clients/networkmanager/vpn_utils.cpp
+#, python-brace-format
+msgid "{address} isn't a network, like 10.0.0.0/24."
+msgstr "{address} ليس شبكة، مثل 10.0.0.0/24."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The keepalive must be a number of seconds up to 65535."
+msgstr "يجب أن يكون فاصل إبقاء الاتصال عددًا من الثواني حتى 65535."
+
+#. TRANSLATORS: a Wi-Fi network's security type.
+#: clients/networkmanager/wifi_utils.cpp
+msgid "Insecure"
+msgstr "غير آمن"
+
+#: clients/networkmanager/wifi_utils.cpp
+msgid "Dynamic WEP"
+msgstr "WEP ديناميكي"
+
+#. TRANSLATORS: a Wi-Fi network's security type.
+#: clients/networkmanager/wifi_utils.cpp
+msgid "Unknown"
+msgstr "غير معروف"
+
+#. TRANSLATORS: why a folder can't be listed, then the folder, such as "Permission denied: /root".
+#: files/directory_lister.cpp
+#, python-brace-format
+msgid "{error}: {path}"
+msgstr "{error}: {path}"
+
+#: files/file_watcher.cpp
+#, python-brace-format
+msgid "Cannot watch {paths}; polling for changes"
+msgstr "تعذرت مراقبة {paths}؛ جارٍ التحقق الدوري من التغييرات"
+
+#. TRANSLATORS: the file an operation failed on, then why, such as "/tmp/a.txt: Permission denied".
+#: files/task.cpp
+#, python-brace-format
+msgid "{path}: {error}"
+msgstr "{path}: {error}"
+
+#: files/trash.cpp
+msgid "The original location is not known"
+msgstr "الموقع الأصلي غير معروف"
+
+#: files/trash.cpp
+msgid "The original location is outside the volume it was deleted on"
+msgstr "الموقع الأصلي خارج وحدة التخزين التي حُذف منها"
+
+#. TRANSLATORS: a disk without a label, named by its size, such as "16 GB Volume".
+#: files/volume_manager.cpp
+#, python-brace-format
+msgid "{size} Encrypted Volume"
+msgstr "وحدة تخزين مشفرة {size}"
+
+#: files/volume_manager.cpp
+#, python-brace-format
+msgid "{size} Volume"
+msgstr "وحدة تخزين {size}"
+
+#: files/volume_manager.cpp
+msgid "The device is locked."
+msgstr "الجهاز مقفل."
+
+#: files/volume_manager.cpp
+msgid "The device does not support this operation."
+msgstr "لا يدعم الجهاز هذه العملية."
+
+#: files/volume_manager.cpp
+msgid "A device operation is already in progress."
+msgstr "هناك عملية على الجهاز قيد التنفيذ بالفعل."
+
+#: files/volume_manager.cpp
+msgid "The device is no longer available."
+msgstr "لم يعد الجهاز متوفرًا."
