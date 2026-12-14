@@ -41,6 +41,14 @@ public:
         bool operator==(const Point&) const = default;
     };
 
+    struct Size
+    {
+        int width = 0;
+        int height = 0;
+
+        bool operator==(const Size&) const = default;
+    };
+
     OutputModel();
 
     int count() const { return int(m_entries.size()); }
@@ -52,6 +60,8 @@ public:
     bool isInternal(int row) const;
     bool isPrimary(int row) const;
     Point position(int row) const;
+    // The area at position(): the selected mode, turned and scaled.
+    Size size(int row) const;
     // A Rotation.
     int rotation(int row) const;
     double scale(int row) const;
@@ -119,6 +129,7 @@ private:
 
     bool isRow(int row) const { return row >= 0 && row < count(); }
     std::string name(const Entry& entry) const;
+    Size size(const Entry& entry) const;
     const Mode* selectedMode(const Entry& entry) const;
     std::vector<int> resolutionModes(const Entry& entry) const;
     std::vector<int> refreshModes(const Entry& entry) const;

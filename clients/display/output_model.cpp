@@ -27,14 +27,6 @@ namespace cutefish::display {
 
 namespace {
 
-struct Size
-{
-    int width = 0;
-    int height = 0;
-
-    bool operator==(const Size&) const = default;
-};
-
 struct Rect
 {
     int x = 0;
@@ -152,6 +144,23 @@ bool OutputModel::isPrimary(int row) const
 OutputModel::Point OutputModel::position(int row) const
 {
     return isRow(row) ? m_entries[row].position : Point();
+}
+
+OutputModel::Size OutputModel::size(int row) const
+{
+    return isRow(row) ? size(m_entries[row]) : Size();
+}
+
+OutputModel::Size OutputModel::size(const Entry& entry) const
+{
+    const Mode* mode = selectedMode(entry);
+    if (!mode)
+        return {1, 1};
+    Size size{mode->width, mode->height};
+    if (entry.rotation % 2)
+        std::swap(size.width, size.height);
+    const int scale = int(entry.scale120);
+    return {(size.width * 120 + scale - 1) / scale, (size.height * 120 + scale - 1) / scale};
 }
 
 int OutputModel::rotation(int row) const
@@ -588,18 +597,8 @@ std::vector<Placement> OutputModel::placements() const
     if (!parent)
         return result;
     std::vector<const Entry*> placed{parent};
-    const auto logicalSize = [this](const Entry& entry) {
-        const Mode* mode = selectedMode(entry);
-        if (!mode)
-            return Size{1, 1};
-        Size size{mode->width, mode->height};
-        if (entry.rotation % 2)
-            std::swap(size.width, size.height);
-        const int scale = int(entry.scale120);
-        return Size{(size.width * 120 + scale - 1) / scale, (size.height * 120 + scale - 1) / scale};
-    };
     std::map<std::string, Rect> resolved;
-    const Size rootSize = logicalSize(*parent);
+    const Size rootSize = size(*parent);
     resolved[parent->physical.sessionId] = {parent->position.x, parent->position.y, rootSize.width, rootSize.height};
     for (const Entry& entry : m_entries) {
         if (!entry.enabled || entry.physical.sessionId == root || !entry.mirrorSource.empty())
@@ -607,9 +606,9 @@ std::vector<Placement> OutputModel::placements() const
         int bestDistance = INT_MAX;
         Placement best;
         Rect bestBounds;
-        const Size childSize = logicalSize(entry);
+        const Size childSize = size(entry);
         for (const Entry* candidate : placed) {
-            const Size parentSize = logicalSize(*candidate);
+            const Size parentSize = size(*candidate);
             const Rect& parentRect = resolved[candidate->physical.sessionId];
             const Point delta{entry.position.x - parentRect.x, entry.position.y - parentRect.y};
             for (uint32_t edge = 0; edge < 4; ++edge) {
