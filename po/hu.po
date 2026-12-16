@@ -1,0 +1,1476 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: cutefish-framework\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"POT-Creation-Date: 2026-10-19 23:15+0800\n"
+"PO-Revision-Date: 2026-10-19 23:15+0800\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: clients/accounts/accounts_manager.cpp
+msgid "The accounts service cannot be reached"
+msgstr "A fiókszolgáltatás nem érhető el"
+
+#: clients/accounts/accounts_manager.cpp
+msgid "Created user was removed"
+msgstr "A létrehozott felhasználó el lett távolítva"
+
+#. TRANSLATORS: a sound setting that failed, then why, such as "Set device volume: Permission denied".
+#: clients/audio/backend.cpp
+#, python-brace-format
+msgid "{operation}: {error}"
+msgstr "{operation}: {error}"
+
+#: clients/audio/backend.cpp
+msgid "Set device volume"
+msgstr "Eszköz hangerejének beállítása"
+
+#: clients/audio/backend.cpp
+msgid "Set audio properties"
+msgstr "Hangtulajdonságok beállítása"
+
+#: clients/audio/backend.cpp
+msgid "Set default device"
+msgstr "Alapértelmezett eszköz beállítása"
+
+#: clients/audio/backend.cpp
+msgid "Set device profile"
+msgstr "Eszközprofil beállítása"
+
+#: clients/audio/backend.cpp
+msgid "Set device route"
+msgstr "Eszközútvonal beállítása"
+
+#: clients/audio/backend.cpp
+msgid "Move audio stream"
+msgstr "Hangfolyam áthelyezése"
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Cannot unblock Bluetooth: {error}"
+msgstr "A Bluetooth tiltása nem oldható fel: {error}"
+
+#: clients/bluez/manager.cpp
+msgid "The device didn't finish pairing in time. Try again."
+msgstr "Az eszköz nem fejezte be időben a párosítást. Próbálja újra."
+
+#: clients/bluez/manager.cpp
+msgid "The system D-Bus connection is unavailable."
+msgstr "A rendszer D-Bus kapcsolata nem érhető el."
+
+#: clients/bluez/manager.cpp
+msgid "Bluetooth is blocked by a hardware switch."
+msgstr "A Bluetooth hardveres kapcsolóval van letiltva."
+
+#: clients/bluez/manager.cpp
+msgid "The Bluetooth service is unavailable."
+msgstr "A Bluetooth-szolgáltatás nem érhető el."
+
+#: clients/bluez/manager.cpp
+msgid "Bluetooth couldn't complete the request."
+msgstr "A Bluetooth nem tudta teljesíteni a kérést."
+
+#: clients/bluez/manager.cpp
+msgid "This device is no longer available."
+msgstr "Ez az eszköz már nem érhető el."
+
+#: clients/bluez/manager.cpp
+msgid "The device is busy. Try again in a moment."
+msgstr "Az eszköz foglalt. Próbálja újra egy pillanat múlva."
+
+#: clients/bluez/manager.cpp
+msgid "Bluetooth isn't ready yet. Try again in a moment."
+msgstr "A Bluetooth még nem áll készen. Próbálja újra egy pillanat múlva."
+
+#: clients/bluez/manager.cpp
+msgid "This device has no media player."
+msgstr "Ennek az eszköznek nincs médialejátszója."
+
+#: clients/bluez/manager.cpp
+msgid "Cannot export the Bluetooth pairing agent: no system bus."
+msgstr "Nem sikerült exportálni a Bluetooth-párosítási ügynököt: nincs rendszerbusz."
+
+#: clients/bluez/manager.cpp
+msgid "Cannot export the Bluetooth pairing agent."
+msgstr "Nem sikerült exportálni a Bluetooth-párosítási ügynököt."
+
+#: clients/bluez/manager.cpp
+msgid "Enter a PIN containing 1–16 bytes."
+msgstr "Adjon meg egy 1–16 bájt hosszúságú PIN-kódot."
+
+#: clients/bluez/manager.cpp
+msgid "Enter a passkey containing 1–6 digits."
+msgstr "Adjon meg egy 1–6 számjegyű jelkulcsot."
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Couldn't connect to {device}"
+msgstr "Nem sikerült csatlakozni a(z) {device} eszközhöz"
+
+#: clients/bluez/manager.cpp
+msgid "Couldn't connect to the device"
+msgstr "Nem sikerült csatlakozni az eszközhöz"
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Couldn't disconnect {device}"
+msgstr "Nem sikerült leválasztani a(z) {device} eszközt"
+
+#: clients/bluez/manager.cpp
+msgid "Couldn't disconnect the device"
+msgstr "Nem sikerült leválasztani az eszközt"
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Couldn't pair with {device}"
+msgstr "Nem sikerült párosítani a(z) {device} eszközzel"
+
+#: clients/bluez/manager.cpp
+msgid "Couldn't pair with the device"
+msgstr "Nem sikerült párosítani az eszközzel"
+
+#: clients/bluez/manager.cpp
+#, python-brace-format
+msgid "Couldn't forget {device}"
+msgstr "Nem sikerült elfelejteni a(z) {device} eszközt"
+
+#: clients/bluez/manager.cpp
+msgid "Couldn't forget the device"
+msgstr "Nem sikerült elfelejteni az eszközt"
+
+#: clients/bluez/manager.cpp
+msgid "Try again. If it keeps failing, turn the device off and on again."
+msgstr "Próbálja újra. Ha továbbra is sikertelen, kapcsolja ki, majd vissza az eszközt."
+
+#: clients/bluez/manager.cpp
+msgid "The device didn't respond in time. Make sure it is turned on and nearby."
+msgstr "Az eszköz nem válaszolt időben. Győződjön meg róla, hogy be van kapcsolva és a közelben van."
+
+#: clients/bluez/manager.cpp
+msgid "The device didn't respond. Make sure it is turned on, nearby, and not connected to another device."
+msgstr "Az eszköz nem válaszolt. Győződjön meg róla, hogy be van kapcsolva, a közelben van, és nem csatlakozik másik eszközhöz."
+
+#: clients/bluez/manager.cpp
+msgid "The device no longer recognizes this computer. Forget the device and pair it again."
+msgstr "Az eszköz már nem ismeri fel ezt a számítógépet. Felejtse el az eszközt, majd párosítsa újra."
+
+#: clients/bluez/manager.cpp
+msgid "Pairing failed. Make sure the code matches on both devices and try again."
+msgstr "A párosítás sikertelen. Győződjön meg róla, hogy a kód mindkét eszközön megegyezik, majd próbálja újra."
+
+#: clients/bluez/manager.cpp
+msgid "The device declined the request."
+msgstr "Az eszköz elutasította a kérést."
+
+#: clients/bluez/manager.cpp
+msgid "The device refused the connection."
+msgstr "Az eszköz visszautasította a kapcsolatot."
+
+#: clients/bluez/manager.cpp
+msgid "The device has no features this computer can use."
+msgstr "Az eszköznek nincsenek olyan funkciói, amelyeket ez a számítógép használni tudna."
+
+#: clients/bluez/manager.cpp
+msgid "Bluetooth is turned off."
+msgstr "A Bluetooth ki van kapcsolva."
+
+#: clients/bluez/manager.cpp
+msgid "Too many devices are connected. Disconnect one and try again."
+msgstr "Túl sok eszköz van csatlakoztatva. Válasszon le egyet, és próbálja újra."
+
+#: clients/bluez/manager.cpp
+msgid "The device ended the connection."
+msgstr "Az eszköz bontotta a kapcsolatot."
+
+#: clients/bluez/manager.cpp
+msgid "The connection was interrupted. Try again."
+msgstr "A kapcsolat megszakadt. Próbálja újra."
+
+#: clients/display/display_client.cpp
+msgid "The display operation timed out."
+msgstr "A kijelzőművelet időtúllépés miatt megszakadt."
+
+#: clients/display/display_client.cpp
+msgid "The display service restarted."
+msgstr "A kijelzőszolgáltatás újraindult."
+
+#: clients/display/display_client.cpp
+msgid "Unexpected display state."
+msgstr "Váratlan kijelzőállapot."
+
+#: clients/display/output_model.cpp
+msgid "Built-in Display"
+msgstr "Beépített kijelző"
+
+#. TRANSLATORS: a monitor and the port it is plugged into, such as "DELL U2720Q (DP-1)".
+#: clients/display/output_model.cpp
+#, python-brace-format
+msgid "{name} ({connector})"
+msgstr "{name} ({connector})"
+
+#. TRANSLATORS: a screen resolution in pixels, such as "1920 × 1080".
+#: clients/display/output_model.cpp
+#, python-brace-format
+msgid "{width} × {height}"
+msgstr "{width} × {height}"
+
+#. TRANSLATORS: a refresh rate, such as "60.00 Hz".
+#: clients/display/output_model.cpp
+#, python-brace-format
+msgid "{rate} Hz"
+msgstr "{rate} Hz"
+
+#. TRANSLATORS: the choice that shows other content on this display instead of mirroring another one.
+#: clients/display/output_model.cpp
+msgid "Extend"
+msgstr "Kiterjesztés"
+
+#: clients/display/screen.cpp
+msgid "The display service is unavailable."
+msgstr "A kijelzőszolgáltatás nem érhető el."
+
+#: clients/display/screen.cpp
+msgid "Displays changed. The previous draft was discarded."
+msgstr "A kijelzők megváltoztak. Az előző piszkozat el lett vetve."
+
+#: clients/networkmanager/handler.cpp
+msgid "The hotspot could not be started. The Wi-Fi adapter may not support it on this channel or with this password."
+msgstr "A hotspotot nem sikerült elindítani. Előfordulhat, hogy a Wi-Fi-adapter nem támogatja ezen a csatornán vagy ezzel a jelszóval."
+
+#: clients/networkmanager/handler.cpp
+msgid "No Wi-Fi adapter can run a hotspot."
+msgstr "Egyik Wi-Fi-adapter sem képes hotspotot futtatni."
+
+#: clients/networkmanager/handler.cpp
+msgid "No VPN plugin can read this file. Install the one for your VPN, for example network-manager-openvpn for OpenVPN."
+msgstr "Egyik VPN-bővítmény sem tudja beolvasni ezt a fájlt. Telepítse a VPN-jéhez valót, például a network-manager-openvpn csomagot az OpenVPN-hez."
+
+#: clients/networkmanager/handler.cpp
+msgid "This file isn't a VPN configuration this system can read."
+msgstr "Ez a fájl nem olyan VPN-konfiguráció, amelyet a rendszer be tudna olvasni."
+
+#: clients/networkmanager/handler.cpp
+msgid "nmcli, which reads VPN files, is not installed."
+msgstr "A VPN-fájlok olvasásához szükséges nmcli nincs telepítve."
+
+#: clients/networkmanager/handler.cpp
+msgid "The private key can't be read, so the file would be incomplete."
+msgstr "A privát kulcs nem olvasható, így a fájl hiányos lenne."
+
+#: clients/networkmanager/handler.cpp
+msgid "The file can't be written."
+msgstr "A fájl nem írható."
+
+#: clients/networkmanager/handler.cpp
+msgid "nmcli, which writes VPN files, is not installed."
+msgstr "A VPN-fájlok írásához szükséges nmcli nincs telepítve."
+
+#: clients/networkmanager/handler.cpp
+msgid "The VPN couldn't be written to a file."
+msgstr "A VPN-t nem sikerült fájlba írni."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Automatic (DHCP)"
+msgstr "Automatikus (DHCP)"
+
+#: clients/networkmanager/ip_utils.cpp clients/networkmanager/vpn_schema.cpp
+msgid "Automatic"
+msgstr "Automatikus"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Manual"
+msgstr "Kézi"
+
+#: clients/networkmanager/ip_utils.cpp clients/networkmanager/vpn_schema.cpp
+msgid "Off"
+msgstr "Ki"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "DHCP Only"
+msgstr "Csak DHCP"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Link-Local Only"
+msgstr "Csak helyi kapcsolat (Link-Local)"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Shared to Other Computers"
+msgstr "Megosztva más számítógépekkel"
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Left to the System"
+msgstr "Rendszerre bízva"
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{address} isn't an IPv4 address."
+msgstr "A(z) {address} nem IPv4-cím."
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{address} isn't an IPv6 address."
+msgstr "A(z) {address} nem IPv6-cím."
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{mask} isn't a subnet mask."
+msgstr "A(z) {mask} nem alhálózati maszk."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "The prefix length must be a number from 1 to 128."
+msgstr "Az előtag hosszának 1 és 128 közötti számnak kell lennie."
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{address} isn't a router address."
+msgstr "A(z) {address} nem útválasztó-cím."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "IPv4 name servers need IPv4 set to automatic or manual."
+msgstr "Az IPv4-névszerverekhez az IPv4-et automatikusra vagy kézire kell állítani."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "IPv6 name servers need IPv6 set to automatic or manual."
+msgstr "Az IPv6-névszerverekhez az IPv6-ot automatikusra vagy kézire kell állítani."
+
+#: clients/networkmanager/ip_utils.cpp
+#, python-brace-format
+msgid "{address} isn't a name server address."
+msgstr "A(z) {address} nem névszervercím."
+
+#: clients/networkmanager/ip_utils.cpp
+msgid "Fill in the address and subnet mask."
+msgstr "Töltse ki a címet és az alhálózati maszkot."
+
+#. TRANSLATORS: a network and the adapter it is on, such as "Home (wlan0)".
+#: clients/networkmanager/network_model.cpp
+#, python-brace-format
+msgid "{name} ({device})"
+msgstr "{name} ({device})"
+
+#: clients/networkmanager/network_model.cpp
+#, python-brace-format
+msgid "Install {package} to use this VPN."
+msgstr "Telepítse a(z) {package} csomagot ennek a VPN-nek a használatához."
+
+#: clients/networkmanager/network_model.cpp
+msgid "Signing in to OpenConnect VPNs isn't supported yet."
+msgstr "Az OpenConnect VPN-ekbe történő bejelentkezés még nem támogatott."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Authentication methods"
+msgstr "Hitelesítési módszerek"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Encryption and compression"
+msgstr "Titkosítás és tömörítés"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Point-to-point encryption"
+msgstr "Pont-pont titkosítás"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Not required"
+msgstr "Nem szükséges"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Any"
+msgstr "Bármely"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "128-bit"
+msgstr "128 bites"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "40-bit"
+msgstr "40 bites"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Stateful encryption"
+msgstr "Állapotalapú titkosítás"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "BSD compression"
+msgstr "BSD tömörítés"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Deflate compression"
+msgstr "Deflate tömörítés"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TCP header compression"
+msgstr "TCP-fejléc tömörítés"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Link"
+msgstr "Kapcsolat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Send PPP echo packets"
+msgstr "PPP visszhangcsomagok küldése"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Default"
+msgstr "Alapértelmezett"
+
+#: clients/networkmanager/vpn_schema.cpp
+#, python-brace-format
+msgid "DH group {number}"
+msgstr "{number}. DH-csoport"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server"
+msgstr "Kiszolgáló"
+
+#. TRANSLATORS: keep "host[:port[:proto]]" as it is; it is the syntax the field takes.
+#: clients/networkmanager/vpn_schema.cpp
+msgid "host[:port[:proto]], several separated by commas"
+msgstr "host[:port[:proto]], több esetén vesszővel elválasztva"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Sign in with"
+msgstr "Bejelentkezés ezzel"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User name and password"
+msgstr "Felhasználónév és jelszó"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificates"
+msgstr "Tanúsítványok"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User name, password and certificates"
+msgstr "Felhasználónév, jelszó és tanúsítványok"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Static key"
+msgstr "Statikus kulcs"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User name"
+msgstr "Felhasználónév"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Password"
+msgstr "Jelszó"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "CA certificate"
+msgstr "CA-tanúsítvány"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User certificate"
+msgstr "Felhasználói tanúsítvány"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Private key"
+msgstr "Privát kulcs"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Private key password"
+msgstr "Privát kulcs jelszava"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Key direction"
+msgstr "Kulcs iránya"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "None"
+msgstr "Nincs"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote IP address"
+msgstr "Távoli IP-cím"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local IP address"
+msgstr "Helyi IP-cím"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "General"
+msgstr "Általános"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Port"
+msgstr "Port"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Use TCP"
+msgstr "TCP használata"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Device type"
+msgstr "Eszköztípus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Device name"
+msgstr "Eszköznév"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Tunnel MTU"
+msgstr "Alagút MTU"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "UDP fragment size"
+msgstr "UDP-töredékméret"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Restrict TCP maximum segment size"
+msgstr "TCP maximális szegmensméretének korlátozása"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Path MTU discovery"
+msgstr "Útvonal MTU-felderítése"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Never"
+msgstr "Soha"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "When possible"
+msgstr "Amikor lehetséges"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Always"
+msgstr "Mindig"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Renegotiate every (seconds)"
+msgstr "Újratárgyalási időköz (másodperc)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Compression"
+msgstr "Tömörítés"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Allow compression"
+msgstr "Tömörítés engedélyezése"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Incoming only"
+msgstr "Csak bejövő"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Both ways"
+msgstr "Mindkét irányban"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "No"
+msgstr "Nem"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Pick servers at random"
+msgstr "Kiszolgálók véletlenszerű választása"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Randomise server host names"
+msgstr "Kiszolgáló-gépnevek véletlenszerűsítése"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Allow pulled host names"
+msgstr "Lekért gépnevek engedélyezése"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPv6 inside the tunnel"
+msgstr "IPv6 az alagúton belül"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Accept the server from any address"
+msgstr "Kiszolgáló elfogadása bármely címről"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Send client details to the server"
+msgstr "Kliensadatok küldése a kiszolgálónak"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Ping every (seconds)"
+msgstr "Pingelési időköz (másodperc)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Exit without a ping after (seconds)"
+msgstr "Kilépés ping nélkül ennyi idő után (másodperc)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Restart without a ping after (seconds)"
+msgstr "Újraindítás ping nélkül ennyi idő után (másodperc)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Connection timeout (seconds)"
+msgstr "Kapcsolódási időkorlát (másodperc)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Maximum routes"
+msgstr "Útvonalak maximális száma"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Security"
+msgstr "Biztonság"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Cipher"
+msgstr "Titkosító"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Data ciphers"
+msgstr "Adattitkosítók"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Data cipher fallback"
+msgstr "Tartalék adattitkosító"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Disable cipher negotiation"
+msgstr "Titkosító-egyeztetés letiltása"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "HMAC authentication"
+msgstr "HMAC-hitelesítés"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Key size (bits)"
+msgstr "Kulcsméret (bit)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Revocation list file"
+msgstr "Visszavonási lista fájlja"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Revocation list directory"
+msgstr "Visszavonási lista könyvtára"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server certificate name"
+msgstr "Kiszolgálótanúsítvány neve"
+
+#. TRANSLATORS: keep the "name:", "subject:" and "name-prefix:" prefixes as they are.
+#: clients/networkmanager/vpn_schema.cpp
+msgid "name:vpn.example.com, subject:… or name-prefix:…"
+msgstr "name:vpn.example.com, subject:… vagy name-prefix:…"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server certificate usage"
+msgstr "Kiszolgálótanúsítvány használata"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Not checked"
+msgstr "Nincs ellenőrizve"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Client"
+msgstr "Kliens"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Netscape certificate type"
+msgstr "Netscape tanúsítványtípus"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS authentication key"
+msgstr "TLS-hitelesítési kulcs"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS key direction"
+msgstr "TLS-kulcs iránya"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS encryption key"
+msgstr "TLS-titkosítási kulcs"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS encryption key (v2)"
+msgstr "TLS-titkosítási kulcs (v2)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Extra certificates"
+msgstr "További tanúsítványok"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS cipher"
+msgstr "TLS-titkosító"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Minimum TLS version"
+msgstr "Minimális TLS-verzió"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Or the highest the server supports"
+msgstr "Vagy a kiszolgáló által támogatott legmagasabb"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Maximum TLS version"
+msgstr "Maximális TLS-verzió"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy"
+msgstr "Proxy"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy server"
+msgstr "Proxykiszolgáló"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy port"
+msgstr "Proxyport"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Retry indefinitely"
+msgstr "Végtelen újrapróbálkozás"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy user name"
+msgstr "Proxy felhasználónév"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Proxy password"
+msgstr "Proxyjelszó"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Group name"
+msgstr "Csoportnév"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Group password"
+msgstr "Csoportjelszó"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Hybrid authentication"
+msgstr "Hibrid hitelesítés"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Domain"
+msgstr "Tartomány"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Vendor"
+msgstr "Gyártó"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Application version"
+msgstr "Alkalmazásverzió"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Interface MTU"
+msgstr "Csatoló MTU"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Weak encryption (single DES)"
+msgstr "Gyenge titkosítás (egyszeres DES)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "No encryption"
+msgstr "Nincs titkosítás"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Weak authentication"
+msgstr "Gyenge hitelesítés"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Weak encryption"
+msgstr "Gyenge titkosítás"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "NAT traversal"
+msgstr "NAT-átjárás"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "NAT-T when detected"
+msgstr "NAT-T észlelés esetén"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "NAT-T always"
+msgstr "NAT-T mindig"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IKE DH group"
+msgstr "IKE DH-csoport"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Perfect forward secrecy"
+msgstr "Tökéletes előremutató titkosság (PFS)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "As the server says"
+msgstr "A kiszolgáló szerint"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local port"
+msgstr "Helyi port"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Dead peer detection (seconds, 0 is off)"
+msgstr "Halott partner észlelése (másodperc, 0 = ki)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "NT domain"
+msgstr "NT-tartomány"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPsec tunnel to the server"
+msgstr "IPsec-alagút a kiszolgálóhoz"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server identity"
+msgstr "Kiszolgálóazonosító"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine authentication"
+msgstr "Gépi hitelesítés"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Pre-shared key"
+msgstr "Előmegosztott kulcs"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine CA certificate"
+msgstr "Gépi CA-tanúsítvány"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine certificate"
+msgstr "Gépi tanúsítvány"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine private key"
+msgstr "Gépi privát kulcs"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Machine key password"
+msgstr "Gépi kulcs jelszava"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 1 algorithms"
+msgstr "1. fázis algoritmusai"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 2 algorithms"
+msgstr "2. fázis algoritmusai"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 1 lifetime (seconds)"
+msgstr "1. fázis élettartama (másodperc)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 2 lifetime (seconds)"
+msgstr "2. fázis élettartama (másodperc)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Force UDP encapsulation"
+msgstr "UDP-beágyazás kényszerítése"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IP compression"
+msgstr "IP-tömörítés"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Use IKEv2"
+msgstr "IKEv2 használata"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Disable perfect forward secrecy"
+msgstr "Tökéletes előremutató titkosság letiltása"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Multilink MRRU"
+msgstr "Multilink MRRU"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Use a random source port"
+msgstr "Véletlenszerű forrásport használata"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "PPP unit number"
+msgstr "PPP-egységszám"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server CA certificate"
+msgstr "Kiszolgáló CA-tanúsítvány"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Revocation list"
+msgstr "Visszavonási lista"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Ignore certificate warnings"
+msgstr "Tanúsítvány-figyelmeztetések figyelmen kívül hagyása"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TLS hostname extension"
+msgstr "TLS-gépnévkiterjesztés"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Identity"
+msgstr "Azonosító"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Verify the server name by"
+msgstr "Kiszolgálónév ellenőrzése ez alapján"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Nothing"
+msgstr "Semmi"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Subject"
+msgstr "Tárgy (Subject)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Name"
+msgstr "Név"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Name suffix"
+msgstr "Név utótagja"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Expected server name"
+msgstr "Elvárt kiszolgálónév"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Check key usage"
+msgstr "Kulcshasználat ellenőrzése"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User name and password (EAP)"
+msgstr "Felhasználónév és jelszó (EAP)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate"
+msgstr "Tanúsítvány"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate (EAP-TLS)"
+msgstr "Tanúsítvány (EAP-TLS)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate and private key"
+msgstr "Tanúsítvány és privát kulcs"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate and SSH agent"
+msgstr "Tanúsítvány és SSH-ügynök"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Smart card"
+msgstr "Intelligens kártya"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate from"
+msgstr "Tanúsítvány forrása"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "A file"
+msgstr "Fájl"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "The SSH agent"
+msgstr "Az SSH-ügynök"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "A smart card"
+msgstr "Intelligens kártya"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Client identity"
+msgstr "Kliensazonosító"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Options"
+msgstr "Beállítások"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server port"
+msgstr "Kiszolgálóport"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Request an inner IP address"
+msgstr "Belső IP-cím kérése"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enforce UDP encapsulation"
+msgstr "UDP-beágyazás kényszerítése"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Custom algorithm proposals"
+msgstr "Egyéni algoritmusjavaslatok"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IKE proposal"
+msgstr "IKE-javaslat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "ESP proposal"
+msgstr "ESP-javaslat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local traffic selectors"
+msgstr "Helyi forgalomválasztók"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote traffic selectors"
+msgstr "Távoli forgalomválasztók"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Group password and user name (IKEv1)"
+msgstr "Csoportjelszó és felhasználónév (IKEv1)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate (IKEv2)"
+msgstr "Tanúsítvány (IKEv2)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Certificate name"
+msgstr "Tanúsítvány neve"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 1 lifetime"
+msgstr "1. fázis élettartama"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Phase 2 lifetime"
+msgstr "2. fázis élettartama"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Disable rekeying"
+msgstr "Kulcsújítás letiltása"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Authenticate by"
+msgstr "Hitelesítés módja"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "RSA signature"
+msgstr "RSA-aláírás"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Networks"
+msgstr "Hálózatok"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local subnet"
+msgstr "Helyi alhálózat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote subnet"
+msgstr "Távoli alhálózat"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Allow narrowing"
+msgstr "Szűkítés engedélyezése"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Mobility (MOBIKE)"
+msgstr "Mobilitás (MOBIKE)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Don't ask the server for an address"
+msgstr "Ne kérjen címet a kiszolgálótól"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IKE fragmentation"
+msgstr "IKE-töredezés"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Forced"
+msgstr "Kényszerített"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPsec interface"
+msgstr "IPsec-csatoló"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Dead peer detection"
+msgstr "Halott partner észlelése"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Delay (seconds)"
+msgstr "Késleltetés (másodperc)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Timeout (seconds)"
+msgstr "Időkorlát (másodperc)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Action"
+msgstr "Művelet"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Hold"
+msgstr "Tartás"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Clear"
+msgstr "Törlés"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Restart"
+msgstr "Újraindítás"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server certificate"
+msgstr "Kiszolgálótanúsítvány"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Server CA"
+msgstr "Kiszolgáló CA"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Send the certificate"
+msgstr "Tanúsítvány küldése"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "If asked"
+msgstr "Ha kéri"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Accept certificates without the identity"
+msgstr "Azonosító nélküli tanúsítványok elfogadása"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Trusted certificate fingerprint"
+msgstr "Megbízható tanúsítvány ujjlenyomata"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Realm"
+msgstr "Tartomány (Realm)"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Ask for a one-time password"
+msgstr "Egyszer használatos jelszó kérése"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Two-factor authentication"
+msgstr "Kétlépcsős hitelesítés"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Key file"
+msgstr "Kulcsfájl"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Netmask"
+msgstr "Hálózati maszk"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPv6 addresses too"
+msgstr "IPv6-címek is"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote IPv6 address"
+msgstr "Távoli IPv6-cím"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Local IPv6 address"
+msgstr "Helyi IPv6-cím"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "IPv6 prefix"
+msgstr "IPv6-előtag"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote user name"
+msgstr "Távoli felhasználónév"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Remote device number"
+msgstr "Távoli eszközszám"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "TAP device"
+msgstr "TAP-eszköz"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "No default route"
+msgstr "Nincs alapértelmezett útvonal"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Extra SSH options"
+msgstr "További SSH-beállítások"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Tunnel domain"
+msgstr "Alagúttartomány"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Name server"
+msgstr "Névszerver"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Fragment size"
+msgstr "Töredékméret"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Protocol"
+msgstr "Protokoll"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Cisco AnyConnect or openconnect"
+msgstr "Cisco AnyConnect vagy openconnect"
+
+#. TRANSLATORS: keep "http://" and "socks://" as they are.
+#: clients/networkmanager/vpn_schema.cpp
+msgid "http://… or socks://…"
+msgstr "http://… vagy socks://…"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "User agent"
+msgstr "Felhasználói ügynök"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Reported operating system"
+msgstr "Jelentett operációs rendszer"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Linux 64-bit"
+msgstr "Linux 64 bites"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Disable UDP (DTLS)"
+msgstr "UDP (DTLS) letiltása"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Refuse invalid server certificates"
+msgstr "Érvénytelen kiszolgálótanúsítványok elutasítása"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Private key passphrase from the file system ID"
+msgstr "Privát kulcs jelmondata a fájlrendszer-azonosítóból"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Trojan"
+msgstr "Trojan"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Run the server's compliance script"
+msgstr "A kiszolgáló megfelelőségi szkriptjének futtatása"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Wrapper script"
+msgstr "Burkolószkript"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Software token"
+msgstr "Szoftveres token"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Token"
+msgstr "Token"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "RSA SecurID from ~/.stokenrc"
+msgstr "RSA SecurID a ~/.stokenrc fájlból"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Token secret"
+msgstr "Token titka"
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the server."
+msgstr "Adja meg a kiszolgálót."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the group name."
+msgstr "Adja meg a csoportnevet."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the remote IP address."
+msgstr "Adja meg a távoli IP-címet."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the local IP address."
+msgstr "Adja meg a helyi IP-címet."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the netmask."
+msgstr "Adja meg a hálózati maszkot."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "Enter the tunnel domain."
+msgstr "Adja meg az alagúttartományt."
+
+#: clients/networkmanager/vpn_schema.cpp
+#, python-brace-format
+msgid "Fill in “{field}”."
+msgstr "Töltse ki a(z) „{field}” mezőt."
+
+#: clients/networkmanager/vpn_schema.cpp
+msgid "This kind of VPN can't be set up by hand."
+msgstr "Ez a VPN-típus nem állítható be kézzel."
+
+#: clients/networkmanager/vpn_schema.cpp
+#, python-brace-format
+msgid "{field} must be a number from {minimum} to {maximum}."
+msgstr "A(z) {field} mező értékének {minimum} és {maximum} közötti számnak kell lennie."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The network connection was interrupted."
+msgstr "A hálózati kapcsolat megszakadt."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service stopped unexpectedly."
+msgstr "A VPN-szolgáltatás váratlanul leállt."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service returned invalid configuration."
+msgstr "A VPN-szolgáltatás érvénytelen konfigurációt adott vissza."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The connection attempt timed out."
+msgstr "A kapcsolódási kísérlet túllépte az időkorlátot."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service did not start in time."
+msgstr "A VPN-szolgáltatás nem indult el időben."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service failed to start."
+msgstr "A VPN-szolgáltatás indítása sikertelen."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "Sign-in failed. Check the user name and password."
+msgstr "A bejelentkezés sikertelen. Ellenőrizze a felhasználónevet és a jelszót."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The VPN service reported an error."
+msgstr "A VPN-szolgáltatás hibát jelentett."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "DNS tunnel (iodine)"
+msgstr "DNS-alagút (iodine)"
+
+#. TRANSLATORS: {key} is a WireGuard setting as written in the file, such as "PrivateKey".
+#: clients/networkmanager/vpn_utils.cpp
+#, python-brace-format
+msgid "Line {line} has an invalid {key}."
+msgstr "A(z) {line}. sorban érvénytelen a(z) {key} beállítás."
+
+#: clients/networkmanager/vpn_utils.cpp
+#, python-brace-format
+msgid "Line {line} isn't part of a WireGuard configuration."
+msgstr "A(z) {line}. sor nem része egy WireGuard-konfigurációnak."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The configuration has no private key."
+msgstr "A konfiguráció nem tartalmaz privát kulcsot."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "A peer has no public key."
+msgstr "Egy partnernek nincs nyilvános kulcsa."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "Enter the private key."
+msgstr "Adja meg a privát kulcsot."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The private key isn't a WireGuard key."
+msgstr "A privát kulcs nem WireGuard-kulcs."
+
+#: clients/networkmanager/vpn_utils.cpp
+#, python-brace-format
+msgid "{address} isn't an address with a prefix, like 10.0.0.2/24."
+msgstr "A(z) {address} nem előtaggal megadott cím, például 10.0.0.2/24."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "Enter the address."
+msgstr "Adja meg a címet."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The listen port must be a number up to 65535."
+msgstr "A figyelési portnak legfeljebb 65535-ig terjedő számnak kell lennie."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The firewall mark must be a number."
+msgstr "A tűzfaljelölésnek számnak kell lennie."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The MTU must be a number."
+msgstr "Az MTU-nak számnak kell lennie."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "Add the server as a peer."
+msgstr "Adja hozzá a kiszolgálót partnerként."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "A peer's public key isn't a WireGuard key."
+msgstr "Egy partner nyilvános kulcsa nem WireGuard-kulcs."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "A peer's preshared key isn't a WireGuard key."
+msgstr "Egy partner előmegosztott kulcsa nem WireGuard-kulcs."
+
+#: clients/networkmanager/vpn_utils.cpp
+#, python-brace-format
+msgid "{address} isn't a network, like 10.0.0.0/24."
+msgstr "A(z) {address} nem hálózat, például 10.0.0.0/24."
+
+#: clients/networkmanager/vpn_utils.cpp
+msgid "The keepalive must be a number of seconds up to 65535."
+msgstr "Az ébrentartásnak legfeljebb 65535 másodpercnek kell lennie."
+
+#. TRANSLATORS: a Wi-Fi network's security type.
+#: clients/networkmanager/wifi_utils.cpp
+msgid "Insecure"
+msgstr "Nem biztonságos"
+
+#: clients/networkmanager/wifi_utils.cpp
+msgid "Dynamic WEP"
+msgstr "Dinamikus WEP"
+
+#. TRANSLATORS: a Wi-Fi network's security type.
+#: clients/networkmanager/wifi_utils.cpp
+msgid "Unknown"
+msgstr "Ismeretlen"
+
+#. TRANSLATORS: why a folder can't be listed, then the folder, such as "Permission denied: /root".
+#: files/directory_lister.cpp
+#, python-brace-format
+msgid "{error}: {path}"
+msgstr "{error}: {path}"
+
+#: files/file_watcher.cpp
+#, python-brace-format
+msgid "Cannot watch {paths}; polling for changes"
+msgstr "A(z) {paths} nem figyelhető; változások lekérdezése időszakos ellenőrzéssel"
+
+#. TRANSLATORS: the file an operation failed on, then why, such as "/tmp/a.txt: Permission denied".
+#: files/task.cpp
+#, python-brace-format
+msgid "{path}: {error}"
+msgstr "{path}: {error}"
+
+#: files/trash.cpp
+msgid "The original location is not known"
+msgstr "Az eredeti hely nem ismert"
+
+#: files/trash.cpp
+msgid "The original location is outside the volume it was deleted on"
+msgstr "Az eredeti hely azon a köteten kívül van, amelyről törölték"
+
+#. TRANSLATORS: a disk without a label, named by its size, such as "16 GB Volume".
+#: files/volume_manager.cpp
+#, python-brace-format
+msgid "{size} Encrypted Volume"
+msgstr "{size} titkosított kötet"
+
+#: files/volume_manager.cpp
+#, python-brace-format
+msgid "{size} Volume"
+msgstr "{size} kötet"
+
+#: files/volume_manager.cpp
+msgid "The device is locked."
+msgstr "Az eszköz zárolva van."
+
+#: files/volume_manager.cpp
+msgid "The device does not support this operation."
+msgstr "Az eszköz nem támogatja ezt a műveletet."
+
+#: files/volume_manager.cpp
+msgid "A device operation is already in progress."
+msgstr "Már folyamatban van egy eszközművelet."
+
+#: files/volume_manager.cpp
+msgid "The device is no longer available."
+msgstr "Az eszköz már nem érhető el."
