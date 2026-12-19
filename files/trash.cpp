@@ -80,8 +80,7 @@ static std::string mountPointOf(std::string path)
 }
 
 // Files on the home trash's filesystem go there. Others go to their own volume's
-// trash, so trashing frees no space but costs no copy; only a volume that cannot
-// take a trash (remote, read-only, no permission) sends them home.
+// trash when possible. Never import removable media into the home trash.
 static TrashDirectory trashFor(const std::string& source)
 {
     const std::string parent = canonicalPath(absolutePathOf(source));
@@ -91,13 +90,16 @@ static TrashDirectory trashFor(const std::string& source)
     if (!parent.empty() && ::stat(native(parent).c_str(), &st) == 0 && st.st_dev != home) {
         const std::string topdir = mountPointOf(parent);
 
-        if (volumeTakesTrash(topdir) && ::stat(native(topdir).c_str(), &st) == 0 && st.st_dev != home) {
+        bool allowHome = true;
+        if (volumeTakesTrash(topdir, &allowHome) && ::stat(native(topdir).c_str(), &st) == 0 && st.st_dev != home) {
             for (const bool shared : {true, false}) {
                 const auto trash = volumeTrash(topdir, shared);
                 if (prepareVolumeTrash(trash))
                     return trash;
             }
         }
+        if (!allowHome)
+            throw Failure(EXDEV, source, tr("This device cannot store Trash. Use Shift+Delete to delete permanently."));
     }
 
     ensureHomeTrash();

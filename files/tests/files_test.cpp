@@ -1209,6 +1209,13 @@ TEST_F(FilesTest, TrashWatchesOnlyVolumesThatCanHoldOne)
     EXPECT_FALSE(internal::volumeTakesTrash(memory));
     EXPECT_FALSE(internal::volumeTakesTrash(runtime));
     EXPECT_TRUE(internal::volumeTakesTrash(stick));
+    bool allowHome = true;
+    EXPECT_TRUE(internal::volumeTakesTrash("/run/media/user/stick", &allowHome));
+    EXPECT_FALSE(allowHome);
+    EXPECT_TRUE(internal::volumeTakesTrash("/media/user/stick", &allowHome));
+    EXPECT_FALSE(allowHome);
+    EXPECT_TRUE(internal::volumeTakesTrash("/media-backup", &allowHome));
+    EXPECT_TRUE(allowHome);
 }
 
 // A trash folder that cannot be watched is looked for again less and less often;
@@ -1299,6 +1306,17 @@ TEST_F(FilesTest, TrashOnAnotherFilesystem)
                 struct stat st;
                 return ::stat(path.c_str(), &st) == 0 ? st.st_mode & 07777 : 0;
             };
+
+            writeFile(table, "30 1 0:9 / " + escapedMountPoint(volume)
+                      + " rw - fuse.cutefish-mountd mtp://phone rw\n");
+            writeFile(volume + "/photo");
+            try {
+                LocalFileSystem::trash(local(volume + "/photo"), ctx);
+                expect(false);
+            } catch (const Failure& failure) {
+                expect(failure.error.code == EXDEV);
+            }
+            expect(exists(volume + "/photo") && !exists(trash));
 
             // A remote filesystem takes no trash, so its files go home.
             writeMountTable(table, {{volume, "nfs"}});

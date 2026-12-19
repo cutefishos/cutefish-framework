@@ -32,7 +32,7 @@ TrashDirectory volumeTrash(const std::string& topdir, bool shared);
 TrashDirectory trashDirectory(const Url& url, std::string* inside = nullptr);
 
 // False when the mount table lists topdir with a type that holds no trash.
-bool volumeTakesTrash(const std::string& topdir);
+bool volumeTakesTrash(const std::string& topdir, bool* allowHome = nullptr);
 
 // Creates a volume's trash the way the trash specification asks, or checks the one
 // there; returns whether items can be moved into it.

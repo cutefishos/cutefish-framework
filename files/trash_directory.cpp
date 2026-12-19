@@ -162,13 +162,20 @@ static std::string unescapeMountPoint(std::string_view field)
 }
 
 // Each mount point with the type mounted there last, which hides any below it.
-static std::vector<std::pair<std::string, std::string>> mounts()
+struct Mount
+{
+    std::string path;
+    std::string type;
+    bool phone;
+};
+
+static std::vector<Mount> mounts()
 {
     const std::optional<std::string> table = file::read(mountTable());
     if (!table)
         return {};
 
-    std::vector<std::pair<std::string, std::string>> result;
+    std::vector<Mount> result;
 
     for (const std::string_view line : strings::splitViews(*table, '\n')) {
         // ID, parent, device, root, mount point, options, optional fields, "-",
@@ -189,12 +196,16 @@ static std::vector<std::pair<std::string, std::string>> mounts()
             continue;
 
         const auto listed = std::find_if(result.begin(), result.end(), [&](const auto& mount) {
-            return mount.first == mountPoint;
+            return mount.path == mountPoint;
         });
+        const auto type = fields[separator + 1];
+        const bool phone = type == "fuse.cutefish-mountd" && separator + 2 < fields.size()
+            && fields[separator + 2].starts_with("mtp://");
+        Mount entry{mountPoint, std::string(type), phone};
         if (listed != result.end())
-            listed->second = std::string(fields[separator + 1]);
+            *listed = std::move(entry);
         else
-            result.emplace_back(mountPoint, std::string(fields[separator + 1]));
+            result.push_back(std::move(entry));
     }
 
     return result;
@@ -204,7 +215,7 @@ static std::vector<std::string> mountPoints()
 {
     std::vector<std::string> result;
 
-    for (const auto& [mountPoint, type] : mounts()) {
+    for (const auto& [mountPoint, type, phone] : mounts()) {
         // A volume the user cannot enter, such as a service's credentials, has no
         // trash of theirs.
         if (!holdsNoTrash(mountPoint, type) && ::access(mountPoint.c_str(), X_OK) == 0)
@@ -214,11 +225,16 @@ static std::vector<std::string> mountPoints()
     return result;
 }
 
-bool volumeTakesTrash(const std::string& topdir)
+bool volumeTakesTrash(const std::string& topdir, bool* allowHome)
 {
-    for (const auto& [mountPoint, type] : mounts()) {
-        if (mountPoint == topdir)
-            return !holdsNoTrash(mountPoint, type);
+    if (allowHome)
+        *allowHome = !topdir.starts_with("/media/") && !topdir.starts_with("/run/media/");
+    for (const auto& mount : mounts()) {
+        if (mount.path == topdir) {
+            if (allowHome && mount.phone)
+                *allowHome = false;
+            return !holdsNoTrash(mount.path, mount.type);
+        }
     }
 
     return true;
