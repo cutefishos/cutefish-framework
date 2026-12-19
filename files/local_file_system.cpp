@@ -5,7 +5,11 @@
 
 #include <algorithm>
 #include <deque>
+#include <fstream>
 #include <linux/fs.h>
+#include <linux/magic.h>
+#include <sys/vfs.h>
+#include <utility>
 #include <sys/ioctl.h>
 #include <sys/stat.h>
 #include <sys/syscall.h>
@@ -78,7 +82,12 @@ namespace {
 class Writeback
 {
 public:
-    Writeback() = default;
+    explicit Writeback(bool mtp)
+        : m_mtp(mtp)
+    {
+    }
+
+    bool mtp() const { return m_mtp; }
 
     ~Writeback()
     {
@@ -93,6 +102,10 @@ public:
     // so the drive always has work queued and nothing forces a journal commit or cache flush.
     void push(int fd, off_t offset, off_t length, off_t bytes)
     {
+        // Each close of a duplicate calls FUSE flush and would upload a partial file.
+        if (m_mtp)
+            return;
+
         const int owned = ::fcntl(fd, F_DUPFD_CLOEXEC, 0);
         if (owned < 0)
             return;
@@ -122,6 +135,7 @@ private:
         off_t bytes;
     };
 
+    bool m_mtp;
     std::deque<Range> m_ranges;
     off_t m_pending = 0;
 };
@@ -129,12 +143,15 @@ private:
 } // namespace
 
 static void copyAt(int sourceParent, const std::string& source, int targetParent, const std::string& target,
-                   const std::string& path, OperationContext& ctx, Writeback& writeback)
+                   const std::string& path, OperationContext& ctx, Writeback& writeback, bool* created = nullptr)
 {
     ctx.checkpoint(path);
 
     struct stat st;
     check(::fstatat(sourceParent, source.c_str(), &st, AT_SYMLINK_NOFOLLOW), path);
+
+    if (created && !S_ISREG(st.st_mode))
+        throw Failure(ESTALE, path);
 
     if (S_ISLNK(st.st_mode)) {
         std::string link(256, '\0');
@@ -178,6 +195,8 @@ static void copyAt(int sourceParent, const std::string& source, int targetParent
 
         Fd output(::openat(targetParent, target.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0600));
         check(output.value, path);
+        if (created)
+            *created = true;
 
         std::string buffer;
         off_t position = 0;
@@ -297,6 +316,10 @@ static void copyAt(int sourceParent, const std::string& source, int targetParent
         check(::fchmod(output.value, st.st_mode & 0777), path);
         const timespec times[] = {st.st_atim, st.st_mtim};
         check(::futimens(output.value, times), path);
+        if (writeback.mtp()) {
+            ctx.checkpoint(path);
+            check(::close(std::exchange(output.value, -1)), path);
+        }
     } else {
         throw Failure(ENOTSUP, path);
     }
@@ -384,6 +407,25 @@ static std::string keptName(const std::string& destination, int suffix)
     const std::string extension = hasExtension ? name.substr(dot) : std::string();
     const std::string base = hasExtension ? name.substr(0, dot) : name;
     return native(base + " (" + base::strings::number(suffix) + ")" + extension);
+}
+
+static bool isMtpMount(int folder)
+{
+    struct statfs fs;
+    if (::fstatfs(folder, &fs) < 0 || fs.f_type != FUSE_SUPER_MAGIC)
+        return false;
+
+    struct statx info;
+    if (::statx(folder, "", AT_EMPTY_PATH, STATX_MNT_ID, &info) < 0 || !(info.stx_mask & STATX_MNT_ID))
+        return false;
+
+    const std::string prefix = std::to_string(info.stx_mnt_id) + ' ';
+    std::ifstream mounts("/proc/self/mountinfo");
+    for (std::string line; std::getline(mounts, line);) {
+        if (line.starts_with(prefix))
+            return line.find(" - fuse.cutefish-mountd mtp://") != std::string::npos;
+    }
+    return false;
 }
 
 static std::string temporaryName(const char* prefix)
@@ -593,10 +635,61 @@ std::string LocalFileSystem::copy(const std::string& source, const std::string& 
 
     ctx.checkpoint(source);
     Parent input(source), output(destination);
-    const std::string temporary = temporaryName(".cutefish-copy-");
+    return copyInto(input, output, source, destination, policy, ctx, isMtpMount(output.fd.value));
+}
 
+std::string internal::copyInto(const Parent& input, const Parent& output, const std::string& source,
+                               const std::string& destination, ConflictPolicy policy, OperationContext& ctx, bool mtp)
+{
+    struct stat existing;
+    if (::fstatat(output.fd.value, output.name.c_str(), &existing, AT_SYMLINK_NOFOLLOW) == 0) {
+        if (policy == ConflictPolicy::Ask) {
+            policy = ctx.conflict ? ctx.conflict(source, destination) : ConflictPolicy::Fail;
+            ctx.checkpoint(destination);
+        }
+        if (policy == ConflictPolicy::Skip)
+            return {};
+        if (policy == ConflictPolicy::Fail)
+            throw Failure(EEXIST, destination);
+    }
+
+    Writeback writeback(mtp);
+    struct stat original;
+    if (mtp && ::fstatat(input.fd.value, input.name.c_str(), &original, AT_SYMLINK_NOFOLLOW) == 0
+        && S_ISREG(original.st_mode)) {
+        // Some devices cannot rename a newly uploaded object. Reserve its final name with O_EXCL.
+        std::string name = output.name;
+        int suffix = 1;
+        for (;;) {
+            bool created = false;
+            try {
+                copyAt(input.fd.value, input.name, output.fd.value, name, source, ctx, writeback, &created);
+                ctx.checkpoint(source);
+                return absolutePathOf(destination) + '/' + name;
+            } catch (const Failure& failure) {
+                if (created) {
+                    ::unlinkat(output.fd.value, name.c_str(), 0);
+                    throw;
+                }
+                if (failure.error.code != EEXIST)
+                    throw;
+                if (policy == ConflictPolicy::Ask) {
+                    policy = ctx.conflict ? ctx.conflict(source, destination) : ConflictPolicy::Fail;
+                    ctx.checkpoint(destination);
+                }
+                if (policy == ConflictPolicy::Skip)
+                    return {};
+                if (policy == ConflictPolicy::Replace)
+                    break;
+                if (policy != ConflictPolicy::KeepBoth)
+                    throw Failure(EEXIST, destination);
+                name = keptName(destination, suffix++);
+            }
+        }
+    }
+
+    const std::string temporary = temporaryName(".cutefish-copy-");
     try {
-        Writeback writeback;
         copyAt(input.fd.value, input.name, output.fd.value, temporary, source, ctx, writeback);
         shareWithFolder(output.fd.value, temporary, destination);
         ctx.checkpoint(source);

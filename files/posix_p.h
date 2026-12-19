@@ -108,6 +108,9 @@ void children(int fd, const std::string& path, Visitor visitor)
     }
 }
 
+std::string copyInto(const Parent& input, const Parent& output, const std::string& source,
+                     const std::string& destination, ConflictPolicy policy, OperationContext& ctx, bool mtp);
+
 void eraseAt(int parent, const std::string& name, const std::string& path, OperationContext& ctx,
              bool cleanup = false);
 

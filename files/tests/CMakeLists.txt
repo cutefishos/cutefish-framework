@@ -2,7 +2,7 @@ find_package(GTest REQUIRED)
 include(GoogleTest)
 find_program(DBUS_RUN_SESSION dbus-run-session REQUIRED)
 
-add_executable(files-tests files_test.cpp testing.h)
+add_executable(files-tests files_test.cpp copy_conflict_test.cpp testing.h)
 target_link_libraries(files-tests PRIVATE Cutefish::Files GTest::gtest_main)
 gtest_discover_tests(files-tests DISCOVERY_TIMEOUT 30 PROPERTIES TIMEOUT 300)
 
