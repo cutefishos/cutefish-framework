@@ -3,6 +3,10 @@
 
 #include "cutefish/pdf/document.h"
 
+#include "base/event_loop.h"
+#include "base/process.h"
+#include "ui/bitmap.h"
+
 #include <gtest/gtest.h>
 
 #include <atomic>
@@ -107,6 +111,42 @@ TEST_F(PdfTest, PagesHaveTheirCountAndShownSize)
     EXPECT_EQ(document->pageCount(), 2);
     EXPECT_EQ(document->pageSize(0), base::SizeF(200, 100));
     EXPECT_EQ(document->pageSize(1), base::SizeF(400, 300));
+}
+
+TEST_F(PdfTest, ThumbnailUsesOnlyTheFirstPageAndHonorsRotation)
+{
+    base::EventLoop loop;
+    const std::string output = (kDirectory / "page.png").string();
+    auto thumbnail = [&](const std::string& path) {
+        base::Process process(&loop);
+        int status = -1;
+        process.onFinished = [&](int code, bool crashed) { status = crashed ? -1 : code; };
+        EXPECT_TRUE(process.start(PDF_THUMBNAILER, {path, output, "128"}));
+        EXPECT_TRUE(process.waitForFinished(std::chrono::seconds(5)));
+        return status;
+    };
+
+    ASSERT_EQ(thumbnail(write("two pages.pdf", samplePdf())), 0);
+    const auto first = ui::Bitmap::decodeFile(output);
+    ASSERT_EQ(first.size(), base::Size(128, 64));
+    EXPECT_EQ(first.pixel(4, 4), 0xffff0000u);
+    EXPECT_EQ(first.pixel(120, 55), 0xffffffffu);
+
+    const std::string rotated = pdfOf({
+        "<< /Type /Catalog /Pages 2 0 R >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 100] /Rotate 90 /Contents 4 0 R >>",
+        stream("1 0 0 rg 0 80 20 20 re f"),
+    });
+    ASSERT_EQ(thumbnail(write("rotated.pdf", rotated)), 0);
+    const auto second = ui::Bitmap::decodeFile(output);
+    ASSERT_EQ(second.size(), base::Size(64, 128));
+    EXPECT_EQ(second.pixel(60, 4), 0xffff0000u);
+
+    std::filesystem::remove(output);
+    EXPECT_EQ(thumbnail(PDF_TEST_DATA_DIR "/protected.pdf"), 1);
+    EXPECT_EQ(thumbnail(write("damaged.pdf", "broken")), 1);
+    EXPECT_FALSE(std::filesystem::exists(output));
 }
 
 TEST_F(PdfTest, PagesRenderAtAScaleAndInParts)

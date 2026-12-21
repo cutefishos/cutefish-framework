@@ -60,6 +60,7 @@ protected:
         installThumbnailer("record.thumbnailer",
                            "TryExec=" + script + "\nExec=" + script + " -s %s %u literal%% %o\nMimeType=text/plain;\n");
         installThumbnailer("bundle.thumbnailer", "Exec=" + script + " %i %o\nMimeType=application/x-apple-app;\n");
+        installThumbnailer("media.thumbnailer", "Exec=" + script + " %i %o\nMimeType=video/mp4;application/pdf;\n");
         installThumbnailer("fail.thumbnailer", "Exec=false %i %o\nMimeType=text/csv;\n");
         installThumbnailer("hang.thumbnailer", "Exec=sh -c \"sleep 63\" sh %i %o\nMimeType=text/x-csrc;\n");
         installThumbnailer("missing.thumbnailer",
@@ -159,6 +160,19 @@ TEST_F(ThumbnailersTest, ImagesStayInProcess)
     EXPECT_EQ(thumbnail.image.width(), 128);
     EXPECT_EQ(thumbnail.image.height(), 64);
     EXPECT_FALSE(exists(s_tools->filePath("arguments")));
+}
+
+TEST_F(ThumbnailersTest, MediaGoStraightToTheThumbnailer)
+{
+    // A decodable image would win if the image decoder ran first.
+    for (const char* name : {"clip.mp4", "document.pdf"}) {
+        const std::string path = s_files->filePath(name);
+        savePng(path, 40, 40, 0xff0000ff);
+        const auto image = ThumbnailCache::self()->requestThumbnail(path, {128, 128}).image;
+        ASSERT_EQ(image.width(), 128);
+        EXPECT_EQ(image.height(), 64);
+        EXPECT_EQ(image.pixel(0, 0), 0xffff0000u);
+    }
 }
 
 TEST_F(ThumbnailersTest, FontsGetAPageWithTheirLetters)

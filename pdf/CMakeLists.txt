@@ -83,6 +83,13 @@ target_include_directories(cutefish-pdf PRIVATE ${PDFIUM_SOURCE_DIR})
 target_link_options(cutefish-pdf PRIVATE -Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/cutefish-pdf.map)
 set_property(TARGET cutefish-pdf APPEND PROPERTY LINK_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/cutefish-pdf.map)
 
+find_package(PNG REQUIRED)
+add_executable(cutefish-pdf-thumbnailer thumbnailer.cpp)
+target_link_libraries(cutefish-pdf-thumbnailer PRIVATE Cutefish::Pdf PNG::PNG)
+install(TARGETS cutefish-pdf-thumbnailer RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})
+configure_file(cutefish-pdf.thumbnailer.in cutefish-pdf.thumbnailer @ONLY)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/cutefish-pdf.thumbnailer DESTINATION ${CMAKE_INSTALL_DATADIR}/thumbnailers)
+
 if(BUILD_TESTING)
     add_subdirectory(tests)
 endif()

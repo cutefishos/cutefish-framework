@@ -541,14 +541,18 @@ ui::Bitmap ThumbnailCache::generateThumbnail(const std::string& source, base::Si
     if (isBundle(internal::absoluteFilePath(source)))
         return internal::Thumbnailers::self()->generate(source, base::bundle::kType, requestedSize);
 
-    ui::Bitmap image = ui::Bitmap::decodeFile(source, requestedSize, ui::Bitmap::Scaling::Fit, true);
-    if (image.isNull()) {
-        const std::string type = mime::typeForFile(source);
-        if (isFontType(type))
-            return fontThumbnail(source, requestedSize);
+    // The image decoder reads the entire file, even when it cannot decode it.
+    const std::string type = mime::typeForFile(source);
+    if (isFontType(type))
+        return fontThumbnail(source, requestedSize);
 
+    if (!type.starts_with("image/") && (type.starts_with("video/") || type == "application/pdf"
+                                       || internal::Thumbnailers::self()->contains(type)))
         return internal::Thumbnailers::self()->generate(source, type, requestedSize);
-    }
+
+    ui::Bitmap image = ui::Bitmap::decodeFile(source, requestedSize, ui::Bitmap::Scaling::Fit, true);
+    if (image.isNull())
+        return internal::Thumbnailers::self()->generate(source, type, requestedSize);
 
     if (image.width() > requestedSize.width() || image.height() > requestedSize.height())
         image = image.scaled(ui::scaledSize(image.size(), requestedSize, ui::Bitmap::Scaling::Fit));
