@@ -32,6 +32,7 @@ using cutefish::base::Timer;
 using fakenm::FakeNetworkManager;
 
 static EventLoop* loop = nullptr;
+static std::string pluginDirectory;
 
 // Runs the loop until the condition holds, or a few seconds have passed.
 static bool waitFor(const std::function<bool()>& condition, std::chrono::milliseconds timeout = 3000ms)
@@ -790,6 +791,24 @@ TEST_F(ClientTest, VpnRowsFollowTheirState)
     EXPECT_EQ(row(model, "Office VPN")->connectionState, ConnectionStatus::Deactivated);
 }
 
+TEST_F(ClientTest, RejectedActivationShowsTheMissingVpnPluginWithoutAProfileChange)
+{
+    NetworkModel model;
+    Handler handler;
+    addVpn(officeVpn, "Office VPN", "org.freedesktop.NetworkManager.openvpn", 1000);
+    ASSERT_TRUE(waitFor([&] { return row(model, "Office VPN").has_value(); }));
+    ASSERT_TRUE(row(model, "Office VPN")->canActivate);
+    vpn::setPluginDirectories({});
+    nm->rejectActivation = true;
+    handler.activateConnection(officeVpn, {}, {});
+    EXPECT_TRUE(waitFor([&] {
+        const auto item = row(model, "Office VPN");
+        return item && !item->canActivate && item->statusMessage.find("network-manager-openvpn") != std::string::npos;
+    }));
+    vpn::setPluginDirectories({pluginDirectory});
+    EXPECT_EQ(nm->count("ActivateConnection"), 1);
+}
+
 TEST_F(ClientTest, VpnFailureIsReported)
 {
     Handler handler;
@@ -1045,13 +1064,13 @@ int main(int argc, char** argv)
     loop = &eventLoop;
     // Only OpenVPN's plugin is installed.
     char pattern[] = "/tmp/vpn-plugins-XXXXXX";
-    const std::string plugins = mkdtemp(pattern);
+    pluginDirectory = mkdtemp(pattern);
     {
-        std::ofstream name(plugins + "/nm-openvpn-service.name");
+        std::ofstream name(pluginDirectory + "/nm-openvpn-service.name");
         name << "[VPN Connection]\nname=openvpn\nservice=org.freedesktop.NetworkManager.openvpn\n";
     }
-    vpn::setPluginDirectories({plugins});
+    vpn::setPluginDirectories({pluginDirectory});
     const int result = RUN_ALL_TESTS();
-    std::filesystem::remove_all(plugins);
+    std::filesystem::remove_all(pluginDirectory);
     return result;
 }

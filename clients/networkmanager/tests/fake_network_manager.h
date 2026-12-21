@@ -277,6 +277,7 @@ public:
     std::set<std::string> privateConnections;
     // Activations fail and vanish before their reply is sent.
     bool dropActivations = false;
+    bool rejectActivation = false;
     std::map<std::string, std::string> permissions;
     std::vector<Call> calls;
 
@@ -358,6 +359,10 @@ private:
                 remove(activeConnection);
             reply(message, {path(profile), path(activeConnection)});
         } else if (member == "ActivateConnection") {
+            if (rejectActivation) {
+                replyError(message, "org.freedesktop.NetworkManager.VPN.Error.ServiceUnknown", "No VPN service");
+                return 1;
+            }
             reply(message, {path(activate(toString(argument(0)), toString(argument(1)), toString(argument(2))))});
         } else if (member == "DeactivateConnection" || member == "Disconnect" || member == "RequestScan"
                    || member == "Enable" || member == "Reapply") {
