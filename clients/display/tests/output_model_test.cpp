@@ -306,3 +306,14 @@ TEST(OutputModelTest, RotationsMapBothWays)
     EXPECT_FALSE(model.setRotation(0, 3));
     EXPECT_FALSE(model.setScale(0, 0.5));
 }
+
+TEST(OutputModelTest, SizeIsTheModeTurnedAndScaled)
+{
+    OutputModel model;
+    model.setState(extendedDisplays(1));
+    EXPECT_EQ(model.size(0), (OutputModel::Size{1920, 1080}));
+    ASSERT_TRUE(model.setRotation(0, OutputModel::Right));
+    ASSERT_TRUE(model.setScale(0, 1.5));
+    EXPECT_EQ(model.size(0), (OutputModel::Size{720, 1280}));
+    EXPECT_EQ(model.size(1), OutputModel::Size());
+}
