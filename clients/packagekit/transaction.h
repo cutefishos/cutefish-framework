@@ -72,6 +72,7 @@ public:
     bool changesTheSystem() const;
     // Whether PackageKit can still stop the transaction.
     bool canCancel() const;
+    bool systemRestartRequested() const { return m_systemRestartRequested; }
 
     std::function<void(const std::vector<Package>&)> onPackages;
     // The percentage, the status or whether it can be cancelled changed.
@@ -86,6 +87,7 @@ private:
 
     base::dbus::Connection* m_bus;
     bool m_interactive;
+    bool m_systemRestartRequested = false;
     std::string m_method;
     base::dbus::Variant::Items m_arguments;
     base::dbus::Proxy m_transaction;

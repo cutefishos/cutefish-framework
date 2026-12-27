@@ -17,6 +17,9 @@ static constexpr const char* kTransactionInterface = "org.freedesktop.PackageKit
 // PK_EXIT_ENUM_SUCCESS and PK_EXIT_ENUM_CANCELLED.
 static constexpr uint32_t kExitSuccess = 1;
 static constexpr uint32_t kExitCancelled = 3;
+// PK_RESTART_ENUM_SYSTEM and PK_RESTART_ENUM_SECURITY_SYSTEM.
+static constexpr uint32_t kRestartSystem = 4;
+static constexpr uint32_t kRestartSecuritySystem = 6;
 // PK_STATUS_ENUM_UNKNOWN and PK_STATUS_ENUM_WAITING_FOR_AUTH.
 static constexpr uint32_t kStatusUnknown = 0;
 static constexpr uint32_t kStatusWaitingForAuth = 28;
@@ -111,6 +114,12 @@ void Transaction::start(const std::string& path)
         Package package;
         if (message.read(package.info, package.id, package.summary) && onPackages)
             onPackages({package});
+    }));
+    m_matches.push_back(m_transaction.onSignal("RequireRestart", [this](const Message& message) {
+        uint32_t type = 0;
+        std::string package;
+        if (message.read(type, package) && (type == kRestartSystem || type == kRestartSecuritySystem))
+            m_systemRestartRequested = true;
     }));
     m_matches.push_back(m_transaction.onSignal("ErrorCode", [this](const Message& message) {
         uint32_t code = 0;

@@ -65,6 +65,8 @@ public:
     int progress() const { return m_progress; }
     // While updating: whether cancel() can still stop it.
     bool canCancel() const { return m_canCancel; }
+    // At installed, whether the transaction or the packages warrant a restart.
+    bool needsSystemRestart() const;
     // In the Error state: PackageKit's own text, which may be empty.
     const std::string& error() const { return m_error; }
 
@@ -112,6 +114,7 @@ private:
     bool m_canCancel = false;
     std::string m_error;
     bool m_background = false;
+    bool m_needsSystemRestart = false;
 };
 
 } // namespace cutefish::packagekit

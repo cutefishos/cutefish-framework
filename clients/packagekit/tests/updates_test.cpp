@@ -64,9 +64,9 @@ public:
     void unregisterService() { m_bus->releaseName(kService); }
 
     // An update another process started, already downloading.
-    std::string startForeignUpdate()
+    std::string startForeignUpdate(uint64_t flags = uint64_t(1) << 1)
     {
-        const std::string path = createTransaction(22).path;
+        const std::string path = createTransaction(22, flags).path;
         m_held = path;
         set(path, kStatusDownload, 10, true);
         return path;
@@ -87,10 +87,13 @@ public:
     }
     void finishUpdate()
     {
+        for (uint32_t type : restarts)
+            m_transactions[m_held].object->emitSignal("RequireRestart", type, std::string("a;1;amd64;repo"));
         finish(m_held, 1);
         m_held.clear();
     }
 
+    std::vector<uint32_t> restarts;
     std::vector<PackageEntry> updates;
     // What Resolve knows; `afterRefresh` joins it once the lists are fetched.
     std::vector<PackageEntry> known;
@@ -120,7 +123,7 @@ private:
         bool vanishes = false;
     };
 
-    ObjectPath createTransaction(uint32_t role)
+    ObjectPath createTransaction(uint32_t role, uint64_t flags = uint64_t(1) << 1)
     {
         const std::string path = "/" + std::to_string(++m_count) + "_test";
         Fake& fake = m_transactions[path];
@@ -141,8 +144,9 @@ private:
         object->addProperty("Status", [this, path] { return m_transactions[path].status; });
         object->addProperty("Percentage", [this, path] { return m_transactions[path].percentage; });
         object->addProperty("AllowCancel", [this, path] { return m_transactions[path].allowCancel; });
-        object->addProperty("TransactionFlags", [] { return uint64_t(1) << 1; });
+        object->addProperty("TransactionFlags", [flags] { return flags; });
         object->addSignal("Packages", "a(uss)");
+        object->addSignal("RequireRestart", "us");
         object->addSignal("ErrorCode", "us");
         object->addSignal("Finished", "uu");
         object->addMethod("SetHints", [this](const std::vector<std::string>& list) { hints.push_back(list); });
@@ -342,6 +346,23 @@ TEST_F(UpdatesTest, AFailedRefreshIsAnError)
     EXPECT_EQ(updates.error(), "");
 }
 
+TEST_F(UpdatesTest, SystemRestartRequestsApplyOnlyToTheirOwnUpdate)
+{
+    Updates updates(bus());
+    updates.load();
+    ASSERT_TRUE(settlesIn(updates, Updates::State::Available));
+    std::vector<bool> requests;
+    Subscription subscription = updates.installed.connect([&] {
+        requests.push_back(updates.needsSystemRestart());
+    });
+    for (const auto& types : std::vector<std::vector<uint32_t>>{{4, 2}, {1, 3, 5}, {6}, {}}) {
+        m_fake->restarts = types;
+        updates.update(true);
+        ASSERT_TRUE(settlesIn(updates, Updates::State::Available));
+    }
+    EXPECT_EQ(requests, (std::vector<bool>{true, false, true, false}));
+}
+
 TEST_F(UpdatesTest, InstallsDownloadingThenInstalling)
 {
     m_fake->holdUpdate = true;
@@ -420,6 +441,17 @@ TEST_F(UpdatesTest, AStoppedUpdateIsAvailableAgain)
     ASSERT_TRUE(settlesIn(updates, Updates::State::Available));
     runFor(50ms);
     EXPECT_TRUE(m_fake->calls.empty());
+}
+
+TEST_F(UpdatesTest, SkipsSimulationsAndDownloadOnlyUpdates)
+{
+    m_fake->startForeignUpdate(uint64_t(1) << 2);
+    m_fake->startForeignUpdate(uint64_t(1) << 3);
+    Updates updates(bus());
+    updates.load();
+    ASSERT_TRUE(waitFor([&] { return updates.state() != Updates::State::Checking; }));
+    EXPECT_EQ(updates.state(), Updates::State::Available);
+    EXPECT_EQ(m_fake->calls, (std::vector<std::string>{"GetUpdates 2"}));
 }
 
 TEST_F(UpdatesTest, FollowsAnUpdateAlreadyRunning)

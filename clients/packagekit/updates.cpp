@@ -14,14 +14,27 @@ static constexpr const char* kPath = "/org/freedesktop/PackageKit";
 static constexpr const char* kTransactionInterface = "org.freedesktop.PackageKit.Transaction";
 
 // PackageKit's bitfields hold 1 << the enum value: PK_FILTER_ENUM_NONE, and
-// PK_TRANSACTION_FLAG_ENUM_ONLY_TRUSTED and ONLY_DOWNLOAD.
+// PK_TRANSACTION_FLAG_ENUM_ONLY_TRUSTED, SIMULATE and ONLY_DOWNLOAD.
 static constexpr uint64_t kFilterNone = uint64_t(1) << 1;
 static constexpr uint64_t kOnlyTrusted = uint64_t(1) << 1;
+static constexpr uint64_t kSimulate = uint64_t(1) << 2;
 static constexpr uint64_t kOnlyDownload = uint64_t(1) << 3;
 // PK_ROLE_ENUM_UPDATE_PACKAGES.
 static constexpr uint32_t kRoleUpdatePackages = 22;
 // PK_INFO_ENUM_BLOCKED: held back, so it cannot be installed with the rest.
 static constexpr uint32_t kInfoBlocked = 9;
+static constexpr uint32_t kInfoUpdating = 11;
+static constexpr uint32_t kInfoInstalling = 12;
+static constexpr uint32_t kInfoReinstalling = 19;
+static constexpr uint32_t kInfoDowngrading = 20;
+
+// Some backends report no restart even when the running kernel or core system libraries changed.
+static bool needsRestart(const Package& package)
+{
+    const std::string name = package.name();
+    return name == "libc6" || name == "systemd"
+            || (name.starts_with("linux-image-") && !name.ends_with("-dbg") && !name.ends_with("-dbgsym"));
+}
 
 Availability::Availability(Connection* bus, std::function<void(bool)> done)
     : m_bus(bus)
@@ -88,7 +101,13 @@ void Updates::update(bool interactive)
     auto transaction = std::make_unique<Transaction>(m_bus, interactive);
     Transaction* started = transaction.get();
     follow(std::move(transaction));
+    m_needsSystemRestart = std::ranges::any_of(m_packages, needsRestart);
     started->run("UpdatePackages", {Variant(kOnlyTrusted), Variant(ids)});
+}
+
+bool Updates::needsSystemRestart() const
+{
+    return m_needsSystemRestart;
 }
 
 void Updates::cancel()
@@ -111,7 +130,7 @@ void Updates::findRunningUpdate(std::vector<std::string> paths)
         const auto role = properties.find("Role");
         const auto flags = properties.find("TransactionFlags");
         const bool installs = role != properties.end() && role->second.value<uint32_t>() == kRoleUpdatePackages
-                && (flags == properties.end() || !(flags->second.value<uint64_t>() & kOnlyDownload));
+                && (flags == properties.end() || !(flags->second.value<uint64_t>() & (kSimulate | kOnlyDownload)));
         if (!installs) {
             findRunningUpdate(std::move(paths));
             return;
@@ -125,10 +144,22 @@ void Updates::findRunningUpdate(std::vector<std::string> paths)
 
 void Updates::follow(std::unique_ptr<Transaction> transaction)
 {
+    m_needsSystemRestart = false;
     m_phase = Phase::Downloading;
     m_progress = -1;
     m_transaction = std::move(transaction);
     m_canCancel = m_transaction->canCancel();
+    // A client that joins a running update has no list of the requested packages.
+    m_transaction->onPackages = [this](const std::vector<Package>& packages) {
+        for (const Package& package : packages) {
+            const uint32_t info = package.info & 0xffff;
+            if ((info == kInfoUpdating || info == kInfoInstalling || info == kInfoReinstalling
+                 || info == kInfoDowngrading) && needsRestart(package)) {
+                m_needsSystemRestart = true;
+                break;
+            }
+        }
+    };
     m_transaction->onChanged = [this] {
         m_progress = m_transaction->percentage();
         m_canCancel = m_transaction->canCancel();
@@ -140,6 +171,7 @@ void Updates::follow(std::unique_ptr<Transaction> transaction)
         const std::unique_ptr<Transaction> finished = std::move(m_transaction);
         m_canCancel = false;
         if (result.success) {
+            m_needsSystemRestart = m_needsSystemRestart || finished->systemRestartRequested();
             installed.emit();
             fetch(false, false);
         } else if (result.cancelled || result.errorCode == Transaction::kErrorNotAuthorized) {
