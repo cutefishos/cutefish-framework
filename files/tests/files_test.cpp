@@ -1538,6 +1538,80 @@ TEST_F(FilesTest, SearchFindsNamesAtAnyDepth)
                                                  "Projects/loop", "Projects/notes.txt"}));
 }
 
+TEST_F(FilesTest, SearchFollowsALinkOnlyWhereItStarts)
+{
+    TemporaryDirectory dir;
+    ASSERT_TRUE(makePath(dir.filePath("real/inner")));
+    ASSERT_TRUE(makePath(dir.filePath("outside")));
+    writeFile(dir.filePath("real/inner/match"));
+    writeFile(dir.filePath("outside/match"));
+    ASSERT_EQ(::symlink(dir.filePath("real").c_str(), dir.filePath("link").c_str()), 0);
+    ASSERT_EQ(::symlink(dir.filePath("outside").c_str(), dir.filePath("real/away").c_str()), 0);
+
+    DirectoryLister lister;
+    Spy listed(lister.completed);
+    lister.openUrl(local(dir.filePath("link")));
+    EXPECT_TRUE(waitFor(loop, [&] { return listed.count() == 1; }));
+    lister.search(local(dir.filePath("link")), "match");
+    EXPECT_TRUE(waitFor(loop, [&] { return listed.count() == 2; }));
+    ASSERT_EQ(lister.items().size(), 1u);
+    EXPECT_EQ(lister.items().front().localPath(), dir.filePath("link/inner/match"));
+}
+
+TEST_F(FilesTest, SearchLooksInEveryTrash)
+{
+    TemporaryDirectory dir;
+    const auto volume = dir.filePath("volume");
+    const auto closed = dir.filePath("closed");
+    ASSERT_TRUE(makePath(userTrash(volume) + "/files/folder"));
+    ASSERT_TRUE(makePath(userTrash(volume) + "/info"));
+    ASSERT_TRUE(makePath(userTrash(closed)));
+    writeFile(userTrash(volume) + "/files/match-volume");
+    writeFile(userTrash(volume) + "/info/match-volume.trashinfo",
+              "[Trash Info]\nPath=docs/match\nDeletionDate=2026-01-02T03:04:05\n");
+    writeFile(userTrash(volume) + "/files/folder/match-inside");
+    writeMountTable(mountTable(), {{volume, "ext4"}, {closed, "ext4"}});
+    struct EmptyTable
+    {
+        std::string table;
+        ~EmptyTable() { writeFile(table, {}); }
+    } emptyTable{mountTable()};
+
+    const auto search = [] {
+        std::map<std::string, FileItem> items;
+        for (const auto& item : FileEnumerator::search(Url("trash:/"), {"match"}, false))
+            items.emplace(item.name(), item);
+        return items;
+    };
+
+    // The home trash is made by the first item put in it, and closed has no files/.
+    std::filesystem::remove_all(FileSystemUrl::trashRoot());
+    EXPECT_EQ(search().size(), 2u);
+
+    writeFile(dir.filePath("match-home"), "home");
+    OperationContext ctx;
+    const auto trashed = LocalFileSystem::trash(local(dir.filePath("match-home")), ctx);
+
+    auto items = search();
+    ASSERT_EQ(items.size(), 3u);
+    EXPECT_EQ(items["match-home"].url(), trashed);
+    EXPECT_EQ(items["match-home"].originalPath(), dir.filePath("match-home"));
+    EXPECT_TRUE(items["match-home"].deletionTime().has_value());
+    EXPECT_EQ(items["match-volume"].url().path(), '/' + trashId(volume) + "/match-volume");
+    EXPECT_EQ(items["match-volume"].originalPath(), volume + "/docs/match");
+    EXPECT_EQ(items["match-inside"].url().path(), '/' + trashId(volume) + "/folder/match-inside");
+    EXPECT_TRUE(items["match-inside"].originalPath().empty());
+    for (const auto& [name, item] : items)
+        EXPECT_EQ(FileSystemUrl(item.url()).localPath(), item.localPath());
+
+    EXPECT_EQ(LocalFileSystem::restore(items["match-home"].url(), ConflictPolicy::Fail, ctx),
+              local(dir.filePath("match-home")));
+    LocalFileSystem::remove(items["match-volume"].url(), ctx);
+    LocalFileSystem::remove(items["match-inside"].url(), ctx);
+    EXPECT_FALSE(exists(userTrash(volume) + "/info/match-volume.trashinfo"));
+    EXPECT_TRUE(search().empty());
+}
+
 TEST_F(FilesTest, SearchStopsWhenAFolderOpens)
 {
     TemporaryDirectory dir;

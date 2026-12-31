@@ -73,36 +73,34 @@ static bool isKernelFileSystem(int fd)
     }
 }
 
-FileItemList FileEnumerator::list(const Url& url, bool hidden, OperationContext* context)
+struct RootFolder
 {
-    if (context)
-        context->checkpoint();
+    std::string path;
+    Url url;
+    // Set for the files/ of a trash, whose items have info files.
+    std::optional<TrashDirectory> trash;
+};
 
-    // The folders listed together: trash:/ is the files/ of every trash.
-    struct Folder
-    {
-        std::string path;
-        Url url;
-        // Set for the files/ of a trash, whose items have info files.
-        std::optional<TrashDirectory> trash;
-        std::vector<std::string> names;
-        std::string urlBase;
-        std::string pathBase;
-    };
+static bool isTrashRoot(const Url& url)
+{
+    return url.scheme() == "trash" && url.path() == "/";
+}
 
-    std::vector<Folder> folders;
-    const bool trashRoot = url.scheme() == "trash" && url.path() == "/";
+// The folders shown together as url: trash:/ is the files/ of every trash.
+static std::vector<RootFolder> rootFolders(const Url& url)
+{
+    std::vector<RootFolder> folders;
 
-    if (trashRoot) {
+    if (isTrashRoot(url)) {
         FileSystemUrl validated(url);
 
         for (const auto& trash : trashDirectories()) {
             Url folderUrl = url;
             folderUrl.setPath('/' + trash.id);
-            folders.push_back({trash.path + "/files", folderUrl, trash, {}, {}, {}});
+            folders.push_back({trash.path + "/files", folderUrl, trash});
         }
     } else {
-        folders.push_back({FileSystemUrl(url).localPath(), url, std::nullopt, {}, {}, {}});
+        folders.push_back({FileSystemUrl(url).localPath(), url, std::nullopt});
 
         if (url.scheme() == "trash") {
             std::string inside;
@@ -111,6 +109,26 @@ FileItemList FileEnumerator::list(const Url& url, bool hidden, OperationContext*
                 folders.front().trash = trash;
         }
     }
+
+    return folders;
+}
+
+FileItemList FileEnumerator::list(const Url& url, bool hidden, OperationContext* context)
+{
+    if (context)
+        context->checkpoint();
+
+    struct Folder : RootFolder
+    {
+        std::vector<std::string> names;
+        std::string urlBase;
+        std::string pathBase;
+    };
+
+    std::vector<Folder> folders;
+    const bool trashRoot = isTrashRoot(url);
+    for (auto& root : rootFolders(url))
+        folders.push_back({std::move(root), {}, {}, {}});
 
     for (auto& folder : folders) {
         const auto& path = folder.path;
@@ -215,10 +233,9 @@ static std::u16string folded(std::string_view text)
 FileItemList FileEnumerator::search(const Url& url, const std::vector<std::string>& words, bool hidden,
                                     OperationContext* context, const std::function<void(FileItem&)>& found)
 {
-    struct Folder
+    struct Folder : RootFolder
     {
-        Url url;
-        std::string path;
+        bool root = false;
     };
 
     std::vector<std::u16string> foldedWords;
@@ -228,8 +245,9 @@ FileItemList FileEnumerator::search(const Url& url, const std::vector<std::strin
     FileItemList result;
     FileItem::TypeDetails details;
     std::deque<Folder> folders;
-    folders.push_back({url, FileSystemUrl(url).localPath()});
-    bool first = true;
+    const bool trashRoot = isTrashRoot(url);
+    for (auto& root : rootFolders(url))
+        folders.push_back({std::move(root), true});
 
     while (!folders.empty()) {
         const Folder folder = std::move(folders.front());
@@ -238,12 +256,16 @@ FileItemList FileEnumerator::search(const Url& url, const std::vector<std::strin
         if (context)
             context->checkpoint();
 
-        const int fd = ::open(native(folder.path).c_str(), O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
-        if (fd < 0 && first)
-            check(fd, folder.path);
-        first = false;
-        if (fd < 0)
+        const int flags = O_RDONLY | O_DIRECTORY | O_CLOEXEC | (folder.root ? 0 : O_NOFOLLOW);
+        const int fd = ::open(native(folder.path).c_str(), flags);
+        if (fd < 0) {
+            // As when listed: nothing trashed yet is no error, nor is a volume's trash
+            // that cannot be read.
+            const bool skippable = trashRoot && (errno == ENOENT || (folder.trash && !folder.trash->topdir.empty()));
+            if (folder.root && !skippable)
+                check(fd, folder.path);
             continue;
+        }
 
         if (isKernelFileSystem(fd)) {
             ::close(fd);
@@ -284,7 +306,7 @@ FileItemList FileEnumerator::search(const Url& url, const std::vector<std::strin
             child.setPath(urlBase + name);
 
             if (isDir)
-                folders.push_back({child, pathBase + name});
+                folders.push_back({{pathBase + name, child, std::nullopt}, false});
 
             const std::u16string foldedName = folded(name);
             const bool matches = std::all_of(foldedWords.cbegin(), foldedWords.cend(), [&](const std::u16string& word) {
@@ -294,6 +316,11 @@ FileItemList FileEnumerator::search(const Url& url, const std::vector<std::strin
                 continue;
 
             FileItem item(child, pathBase + name, name);
+            TrashInfo info;
+            if (folder.trash && readTrashInfo(*folder.trash, name, &info)) {
+                item.d->originalPath = info.path;
+                item.d->deletionTime = info.deletionTime;
+            }
             item.prepareMetadata(FileItem(), &details);
             if (found)
                 found(item);

@@ -19,8 +19,9 @@ public:
     // The items of a folder, or of every trash for trash:/, not yet prepared.
     static FileItemList list(const Url& url, bool hidden = true, OperationContext* context = nullptr);
     // The prepared files at any depth under url, nearest first, whose names contain
-    // every word, ignoring case. Folders that cannot be read are skipped; links and
-    // kernel file systems are not followed. found sees each file before it is added.
+    // every word, ignoring case. Folders that cannot be read are skipped; links under
+    // url and kernel file systems are not followed. trash:/ searches every trash. found
+    // sees each file before it is added.
     static FileItemList search(const Url& url, const std::vector<std::string>& words, bool hidden,
                                OperationContext* context = nullptr,
                                const std::function<void(FileItem&)>& found = {});
