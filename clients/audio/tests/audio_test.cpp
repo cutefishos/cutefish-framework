@@ -439,6 +439,35 @@ TEST_F(AudioTest, HardwareRoutes)
     ASSERT_TRUE(until([&] { return !sink->muted(); }));
     pw_proxy_destroy(proxy);
     ASSERT_TRUE(until([] { return find("test-card-output") == nullptr; }));
+
+    // A node that appears after its route keeps its own full volume.
+    device.volumes[0] = 0.0f;
+    device.volumes[1] = 0.0f;
+    device.muted = true;
+    device.notify();
+    wait(*loop, 30ms);
+    properties = pw_properties_new("factory.name", "support.null-audio-sink", PW_KEY_NODE_NAME, "late-card-output",
+                                   PW_KEY_MEDIA_CLASS, "Audio/Sink", PW_KEY_DEVICE_ID, cardId.c_str(),
+                                   "card.profile.device", "3", "audio.position", "[ FL FR ]", nullptr);
+    proxy = static_cast<pw_proxy*>(
+        pw_core_create_object(backend->core(), "adapter", PW_TYPE_INTERFACE_Node, PW_VERSION_NODE, &properties->dict, 0));
+    pw_properties_free(properties);
+    ASSERT_TRUE(proxy);
+    ASSERT_TRUE(until([] { return find("late-card-output") != nullptr; }));
+    const auto late = find("late-card-output");
+    ASSERT_TRUE(until([&] { return late->volumeWritable(); }));
+    wait(*loop, 100ms);
+    EXPECT_EQ(late->volume(), 0.0);
+    EXPECT_TRUE(late->muted());
+
+    ASSERT_EQ(Process::run(PW_CLI_EXECUTABLE, {"set-param", std::to_string(late->index()), "Props",
+                                               "{ channelVolumes: [ 1.0 1.0 ], mute: false }"}),
+              0);
+    wait(*loop, 100ms);
+    EXPECT_EQ(late->volume(), 0.0);
+    EXPECT_TRUE(late->muted());
+    pw_proxy_destroy(proxy);
+    ASSERT_TRUE(until([] { return find("late-card-output") == nullptr; }));
 }
 
 TEST_F(AudioTest, StreamRouting)
