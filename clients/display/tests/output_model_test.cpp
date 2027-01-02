@@ -4,6 +4,7 @@
 #include <gtest/gtest.h>
 
 #include <algorithm>
+#include <cmath>
 #include <string>
 #include <vector>
 
@@ -72,6 +73,20 @@ TEST(OutputModelTest, StateRefreshKeepsRowsAndLayout)
     model.setState(state);
     EXPECT_EQ(rowsChanged, 0);
     EXPECT_EQ(model.id(1), "1");
+}
+
+// A scale reaches the compositor in 120ths, so each step must be a whole number of them.
+TEST(OutputModelTest, EverySupportedScaleIsAWholeNumberOf120ths)
+{
+    OutputModel model;
+    model.setState(extendedDisplays(1));
+    const std::vector<double> scales = model.supportedScales();
+    EXPECT_TRUE(std::is_sorted(scales.begin(), scales.end()));
+    for (const double scale : scales) {
+        EXPECT_NEAR(scale * 120, std::round(scale * 120), 1e-9) << scale;
+        model.setScale(0, scale);
+        EXPECT_NEAR(model.scale(0), scale, 1e-9) << scale;
+    }
 }
 
 TEST(OutputModelTest, OnlyModeChangesNeedConfirmation)
